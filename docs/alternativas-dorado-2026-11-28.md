@@ -1,61 +1,62 @@
 # Alternativas de dorado con paquete completo (28/11/2026)
 
-Mapa interno, hecho a partir de lo que el repo ya documenta, para tener un plan B listo cuando una consulta no se pueda cerrar con el lugar que pidió el pescador. Nada de esto está contactado ni verificado por nosotros: cada fila dice de qué documento sale. Repo público: sin nombres de personas, teléfonos ni correos (el contacto de cada lugar se toma de su página o del listado de Turismo de Corrientes en el momento de escribir).
+Mapa interno para tener un plan B listo cuando una consulta no se pueda cerrar con el lugar que pidió el pescador. Primera versión del 28/11 con lo que el repo ya documentaba; **segunda versión del mismo día con las páginas de cada lugar leídas por el dueño el 28/11/2026** (marcadas «leído 28/11»). Nada está contactado por nosotros. Repo público: sin nombres de personas, teléfonos ni correos (el canal de cada lugar se toma de su página al escribir).
 
 Primer caso que lo motivó: consulta del 28/11/2026 (Concordia, 2 pescadores, llegada domingo 11/4/2027, pesca lunes 12 a jueves 15, salida viernes 16; dorado, spinning; pidieron La Zona Lodge por nombre).
 
-## 1. Qué es lo que pide el pescador, y qué no se puede replicar
+## 1. Qué pide el pescador, y qué no se puede replicar
 
-- **La pesca de La Zona es una zona de acceso restringido bajo la represa de Salto Grande** (río Uruguay): un permiso por concurso, hasta dos embarcaciones, **solo de lunes a jueves y de día** (Res. CARU 37/2023; el pliego nuevo 01-2026 mantiene lunes a jueves). Las fechas de la consulta (lunes 12 a jueves 15) calzan exacto con esa regla. Fuentes: `docs/investigacion/la-zona-salto-grande-2026-11-13.md`.
-- **No hay un equivalente en el Paraná.** Ningún otro lugar documentado pesca ese tramo. Lo que sí se puede ofrecer es dorado en otro río, con otra pesca (más extenso, sin la restricción de días). Un plan B se presenta como «otra opción de dorado», nunca como «lo mismo».
-- **Sin confirmar:** quién tiene hoy el permiso del lado argentino y si la veda del dorado en el Uruguay (1/9 al 31/12) rige dentro de La Zona. En abril de 2027 la veda no aplica (termina el 31/12).
+- **La pesca de La Zona es una zona de acceso restringido bajo la represa de Salto Grande** (río Uruguay): un permiso por concurso, hasta dos embarcaciones, **solo de lunes a jueves y de día** (Res. CARU 37/2023; el pliego 01-2026 mantiene lunes a jueves). Las fechas de la consulta (lunes 12 a jueves 15) calzan exacto. Fuentes: `docs/investigacion/la-zona-salto-grande-2026-11-13.md`.
+- **No hay un equivalente en el Paraná.** Un plan B se presenta como «otra opción de dorado», nunca como «lo mismo».
+- **Sin confirmar:** quién tiene hoy el permiso del lado argentino y si la veda del dorado en el Uruguay (1/9 al 31/12) rige dentro de La Zona. En abril de 2027 la veda no aplica.
 
-## 2. Matriz de alternativas (5 noches, 4 días de pesca, 2 pescadores)
+## 2. Matriz (5 noches, 4 días de pesca, 2 pescadores) — leído 28/11
 
-Precios en US$ por persona, habitación doble y guía compartido salvo que se indique; las agencias publican, los lugares casi nunca. Fecha de cada lectura entre paréntesis. «Abril» = si la temporada que declara la fuente cubre abril de 2027.
+Precios en US$ por persona salvo que se indique. Lo que no figura en las páginas queda como «no lo publica».
 
-| Alternativa | Zona | Precio 5n/4d publicado | Abril | Licencia | Fuente (nivel de evidencia) |
-|---|---|---|---|---|---|
-| **Posadas de Esquina** (una posada con paquete leída el 4/11) | Paraná medio, río Corriente | **≈ 1.305** (grupo de 2; 705 / 1.010 / 1.305 por 3n-2d / 4n-3d / 5n-4d, formatos por confirmar) | Sí (dorado oct-abr) | Incluida (según lo leído) | `precios-paquetes-2026-11-05.md` (propia, 4/11) |
-| **Dorados on the Fly** (Itá Ibaté) | Alto Paraná | **5.100** (tarifa «2026» de tres agencias; hay que confirmar 2027) | Sí (según agencias: «sept, nov-abr» / todo el año) | Incluida según una agencia | `corrientes-dorado-lodges-2026-11-13.md` (agencias) |
-| **Suindá** | Alto Paraná, junto a Itatí | **6.495** (2026-27) | Sí (oct-may) | **No incluida** | ídem (operador/grupo) |
-| **Pirá** | Esteros del Iberá | **6.495** (2026-27) | Sí (oct-may) | No incluida (una agencia: ≈ 50 aparte) | ídem (operador/grupo) |
-| **Itatí Lodge** | Alto Paraná | 5n/4d no publicado: entre 4.050 (4n/3d) y 7.850 (7n/6d) | Sí (sep-may, «evitar ene-feb por calor») | Incluida según agencia; incluye chárter desde Buenos Aires y equipo | ídem (agencia) |
-| **La Alondra'i** | Esteros del Iberá | 5n/4d no publicado: entre 4.500 (4n/3d) y 7.850 (7n/6d) | Sí (sep-may) | Incluida según dos agencias | ídem (agencias) |
-| **Don Joaquín River Lodge** | Esquina, río Corriente | Solo 7n/6d: 4.750 (listado viejo) o 5.825 (14-21/11/2026, base single) | Sí | n/d | `esquina.md` (agencias; web propia sin leer) |
-| **Ña Negra** (Yahapé) | Alto Paraná, Yahapé (130 km de Corrientes capital) | **No publica tarifa** | n/d | n/d | Sitio propio, leído el 28/11 (pegado por el dueño); **Concordia: solo lo dice su Instagram y una agencia, no su sitio** |
-| Karandá (Bella Vista) | Paraná medio | 5.950 (2027) | **No: su temporada es junio a diciembre** | +100 aparte | `corrientes-dorado-lodges-2026-11-13.md` |
-| Uguay (Iberá, máx. 4 huéspedes) | Esteros del Iberá | Solo 7n/6d: 6.400 en individual, sin año, «sujeto a cambios» | Sí (oct-abr) | Incluida | ídem (página de una agencia; no confirmamos que sea el operador). Fuera del estimador por eso |
+| Alternativa | Zona | Precio 5n/4d | Incluye | Habitación | Abril 2027 | Canal |
+|---|---|---|---|---|---|---|
+| **Dorados on the Fly** (Itá Ibaté) | Alto Paraná, a 30 km del aeropuerto de Corrientes | **5.100** (tarifa «2026» en tres agencias; el sitio del lodge no publica tarifa; confirmar 2027) | Alojamiento, comidas y bebidas (vino, cerveza, destilados), guía, **traslado desde el aeropuerto de Corrientes o Resistencia, licencia y equipo** (una agencia); otra lista traslado y propinas como no incluidos | Individuales con aire, baño privado y wifi (el precio dice «doble ocupación»: se contradice) | Sí (sep 1 a may 31 / sep, nov-abr) | Agencias («Request a reservation»); el sitio propio no publica formulario ni correo |
+| **Suindá** | Alto Paraná, junto a Itatí | **6.495** (brochure 2027, oct 2026 a may 2027) | Alojamiento, todas las comidas y bebidas, guía y equipo prestado. **No incluye:** pasajes ni chárter, **traslado de ida y vuelta al lodge**, **licencia (100)**, propinas, moscas, lavandería | Cabañas de dos dormitorios con baño, camas king, lodge sobre pilotes | Sí | Correo del operador en su página |
+| **Pirá** | Esteros del Iberá | **6.495** (brochure 2027) | Igual que Suindá. No incluye traslados ni licencia (100) | 7 habitaciones con entrada propia, baño, dos camas dobles, aire | Sí (sep-may / «todo el año») | Correo del operador |
+| **Itatí Lodge** (SET) | Alto Paraná, a 40 min del aeropuerto de Corrientes | **No publica 5n/4d**: 4n/3d 4.050; 7n/6d en combo con otro lodge 7.850 | Qué incluye y qué no: no lo publica completo | 5 habitaciones dobles con aire y baño | **Dudoso:** las ventanas de la estadía corta (4n/3d) son ene, feb, may, jul-sep y de Acción de Gracias a mediados de diciembre; abril solo figura en el combo (mediados de febrero a abril) | Formulario del sitio; WhatsApp en algunas páginas |
+| **Posada Hambaré** (Esquina) | Paraná medio, ≈ 600 km de Buenos Aires | **No publica US$.** El operador brasileño que la vende: **R$ 1.650 por día por pescador** (2 por barco, **mínimo 3 días de pesca**, alta temporada marzo-mayo y sept-nov de 2027; baja R$ 1.500). 4 días = **R$ 6.600** por pescador, sin traslado | Comidas con cerveza, agua, jugos y vinos básicos, **licencia, carnada viva y guías**; traslado «pago aparte»; equipo y propinas: no lo publica | No detalla | Sí (cae en la alta temporada) | WhatsApp en la página del operador brasileño; chat en el sitio argentino |
+| **Ña Negra** (Yahapé) | Alto Paraná, 130 km de Corrientes capital | **No publica tarifa** | Un sitio de reservas dice «combustible, carnadas y equipos» y pensión completa (no es su página); en su sitio propio: todo incluido, equipo de pesca no incluido | 12 habitaciones en suite | No declara temporada | Su sitio propio (leído por el dueño el 28/11) tiene correo y WhatsApp; el agente que consultó no lo encontró |
 
-Para comparar: el ticket que estimamos para La Zona Lodge es de **1.500 a 3.500 por persona** (sin tarifa publicada; extrapolado de lugares parecidos). Solo las posadas de Esquina están en ese rango; el resto de la matriz es otro nivel de comodidad y de precio (5.000 a 8.000).
+**Corrección a la primera versión:** las cifras de Hambaré de la lectura del 4/11 (705 / 1.010 / 1.305 US$, grupo de 2) **no se pudieron confirmar el 28/11**: las páginas hoy muestran tarifa diaria en reales con mínimo de 3 días. No usar las cifras del 4/11 para cotizar. Para convertir R$ 6.600 hace falta una cotización fechada del real (no la tenemos en el sitio).
 
-Lugares que figuran en el listado de Turismo de Corrientes o tienen ficha nuestra de información pública, sin tarifa y sin paquete leído: posadas y estancias de Esquina (Esquina Aventura, Puerto Paraíso, una estancia), pousadas de Itatí (La Regina, Puerto Yacarey y otras), pousadas de Itá Ibaté. Sirven para preguntar, no para comparar precios hoy.
+Descartado para abril de 2027: Karandá (temporada de junio a diciembre). No releídos el 28/11, quedan como en la investigación del 13/11: La Alondra'i (Iberá), Uguay (Iberá) y Don Joaquín River Lodge (Esquina; solo semana de 7 noches).
+
+Para comparar: el ticket estimado de La Zona Lodge es de 1.500 a 3.500 por persona, sin tarifa publicada y extrapolado. La alternativa más barata con paquete completo y fecha cierta es Dorados on the Fly (5.100, con traslado desde el aeropuerto, licencia y equipo); Suindá cuesta 6.495 más licencia, y el traslado al lodge hay que agregarlo.
 
 ## 3. Traslado desde Buenos Aires y comodidad
 
-| Lugar | Distancia o traslado documentado | Lo que **no** está documentado |
-|---|---|---|
-| **Concordia (La Zona)** | ≈ **430 km** de Buenos Aires (El Cronista) | Tiempo y empresa de ruta; si hay vuelo comercial; si el traslado diario al río está incluido (una publicación del propio lugar, de octubre de 2026, lo menciona: `la-zona-lugares-2026-11-17.md`) |
-| **Esquina** | ≈ **600 km** de Buenos Aires por ruta (aprox.); Corrientes capital a 324-330 km, con colectivo directo | Vuelo directo a Esquina: no hay; habría que volar a Corrientes y seguir por ruta |
-| **Paso de la Patria** | ≈ **36 km** de Corrientes y ≈ 20 km de Resistencia (plano de 2021, débil) | Es el lugar más cerca de un aeropuerto de todos los documentados |
-| **Yahapé (Ña Negra)** | 130 km de Corrientes capital (su sitio) | Cómo se llega desde Buenos Aires |
-| **Itatí** (Suindá, Itatí Lodge) | Una agencia dice que el paquete de Itatí Lodge **incluye vuelos chárter desde Buenos Aires** | Distancia y tiempo desde el aeropuerto de Corrientes |
-| **Itá Ibaté** | ≈ 70 km de Yacyretá | Aeropuerto y tiempo de traslado |
-| **Esteros del Iberá** (Pirá, La Alondra'i, Uguay) | — | Todo: ni aeropuerto ni tiempo de ruta están en el repo |
+| Lugar | Traslado (leído 28/11 salvo que se indique) |
+|---|---|
+| **Concordia (La Zona)** | ≈ 430 km por ruta (El Cronista, 13/11). Tiempo, empresa y vuelo: sin documentar. Una publicación del propio lugar (octubre de 2026) menciona traslado diario de la posada al río |
+| **Dorados on the Fly** (Itá Ibaté) | Vuelo a Aeroparque y de ahí a Corrientes; el lodge te recibe en el aeropuerto y te lleva **30 km** (una agencia) |
+| **Itatí Lodge** | A 40 minutos del aeropuerto de Corrientes |
+| **Suindá** | Vuelos directos diarios Aeroparque a Corrientes o Resistencia; desde Corrientes 45 minutos por ruta y un traslado corto en bote hasta el lodge. **El traslado no está incluido** |
+| **Pirá** | Aeropuerto de Corrientes a 3,5 h por ruta o Resistencia a 4,5 h; también ómnibus nocturno hasta Mercedes más 1 h 15; o pista privada. Traslados no incluidos |
+| **Esquina (Hambaré)** | ≈ 600 km de Buenos Aires por ruta; Corrientes capital a 324 a 330 km, con colectivo directo (repo, 20/10 a 13/11). Traslado pago aparte |
+| **Ña Negra** | 130 km de Corrientes capital; desde Buenos Aires: no lo publica |
 
-Lectura: **Concordia es lo más cercano a Buenos Aires de todo el mapa** (430 km por ruta; casi todo el resto exige un vuelo a Corrientes y 1 a 4 horas más). Eso no se compensa con un lodge de lujo: si el pescador pidió Concordia por cercanía, un plan B del Paraná cambia el viaje. Antes de ofrecerlo hay que verificar (con un agente con navegación, mismo método que el de Tierra del Fuego) los tiempos de traslado de cada alternativa; ningún tiempo de viaje debe salir de esta tabla.
-
-Comodidad documentada: La Zona (su sitio, sin fecha, en portugués): apartamentos dobles o triples con baño privado, TV por cable y aire, todo incluido. Ña Negra (su sitio, 2026): 12 habitaciones en suite, todo incluido, lanchas Tracker con motores 4 tiempos, alquiler de equipo (el equipo no está incluido). Los lodges de Itatí, Iberá y Paraná medio son el segmento alto del mercado (5.000 a 8.000 por persona la semana).
+Lectura: **Concordia es lo más cercano a Buenos Aires por ruta (430 km, sin vuelo)**, pero el Alto Paraná de Corrientes queda a **un vuelo directo y 30 a 45 minutos de ruta** (Itá Ibaté, Itatí, Suindá). Lo que cambia para el pescador es el costo del pasaje a Corrientes (sin documentar) y el traslado; no cambia mucho el tiempo total puerta a puerta. Esquina y el Iberá son las que quedan lejos.
 
 ## 4. Qué hacer según cómo salga la consulta
 
-1. **La Zona responde con lugar y precio:** pasar el precio al pescador y cerrar. Es la prioridad, no hay plan B equivalente.
-2. **La Zona no tiene lugar o no responde en 24 horas:** avisarle al pescador que seguimos esperando y, a las 48 horas, ofrecerle dos cosas: (a) Ña Negra si confirma Concordia; (b) un plan B de dorado en el Paraná, con la comparación abierta y las diferencias dichas (otro río, traslado largo).
-3. **Plan B del Paraná, el que mejor encaja en precio y comodidad:** posadas de Esquina (≈ 1.300 por persona; 600 km de Buenos Aires), y para un nivel superior Dorados on the Fly (≈ 5.100) o Suindá (≈ 6.495).
+1. **La Zona responde con lugar y precio:** pasar el precio al pescador y cerrar. Es la prioridad.
+2. **La Zona no tiene lugar o no responde en 24 horas:** avisar al pescador y, a las 48 horas, ofrecer (a) Ña Negra si confirma Concordia; (b) un plan B de dorado en el Paraná.
+3. **Plan B del Paraná, por orden de encaje:** 1.º **Dorados on the Fly** (5.100 todo incluido salvo propinas, a 30 km del aeropuerto; abril dentro de temporada; la tarifa leída es de 2026, falta 2027). 2.º **Suindá** (6.495 más licencia y traslado; abril dentro de temporada; tarifa 2027 del propio operador). 3.º **Hambaré** si el pescador busca algo más simple (R$ 6.600 por 4 días sin traslado; ≈ 600 km). Itatí Lodge solo si confirman 5 noches en abril.
 
-## 5. Qué hay que verificar antes de ofrecer cualquiera (prompt para un agente con navegación)
+## 5. Lo que sigue sin verificar
 
-Para cada alternativa elegida: precio 5n/4d de la **temporada 2026/27 o 2027** (con fecha de la página), qué incluye (licencia, traslados, bebidas, equipo), si hay lugar en abril, cómo se llega desde Buenos Aires (aeropuerto de llegada, tiempo de traslado y quién lo organiza), comodidad (tipo de habitación) y cómo pedir. Solo lo que figure en sus páginas; «no lo publica» donde falte.
+- Tarifa 2027 de Dorados on the Fly (la leída es «2026 Rates») y si el traslado desde el aeropuerto está incluido (una agencia dice que sí; otra lo lista como no incluido).
+- Si Ña Negra pesca en Concordia, su tarifa y su temporada.
+- Si Itatí Lodge vende 5 noches en abril.
+- Precio del pasaje Aeroparque a Corrientes (para comparar el costo total con Concordia por ruta).
+- Cotización del real para convertir Hambaré.
+- Disponibilidad en las fechas del pescador: solo la dice cada lugar.
 
 ## 6. Mensajes preparados
 
@@ -71,17 +72,17 @@ Mensaje 1:
 >
 > ¿Tienen lugar en esas fechas? Y si es así, ¿cuál sería el precio por persona con alojamiento, comidas y pesca?
 
-Mensaje 2 (cuando respondan): preguntar programas y horas, traslado ida y vuelta desde Buenos Aires o desde el aeropuerto más cercano (si lo ofrecen, cuánto cuesta y desde dónde sale), qué queda aparte (licencia, bebidas, equipo, propinas), seña y cancelación, y la comisión que manejan para reservas que llegan por agencias o terceros; después, el contacto de los pescadores.
+Mensaje 2 (cuando respondan): programas y horas por día, traslado ida y vuelta desde el aeropuerto o desde Buenos Aires (si lo ofrecen, cuánto cuesta y desde dónde sale), qué queda aparte (licencia, bebidas, equipo, propinas), seña y cancelación, y la comisión que manejan para reservas que llegan por agencias o terceros; después, el contacto de los pescadores.
 
 **Al pescador, si hay que ofrecer un plan B** (inglés, con asunto):
 
 > **Subject:** An alternative for your April dorado trip while we wait for La Zona
 >
-> Hi {nombre}, quick update: La Zona has not confirmed yet. In case it does not work out, we can offer dorado fishing on the Paraná river in Corrientes, which is a different fishery: open all week (La Zona's zone is Monday to Thursday only), but farther from Buenos Aires (a flight to Corrientes plus a road transfer, instead of about 430 km by road to Concordia). April is inside the season. Prices range from about US$ 1,300 per person for a simple all-inclusive posada to about US$ 5,000-6,500 for a lodge. If you would like, tell us your budget and whether the transfer length is a problem, and we will ask two or three places for exact dates and prices. Best regards, Alberto, Pescamapa.
+> Hi {nombre}, quick update: La Zona has not confirmed yet. In case it does not work out, we can offer dorado fishing on the Paraná river in Corrientes, which is a different fishery: open all week (La Zona's zone is Monday to Thursday only), but you would fly from Buenos Aires to Corrientes (there are non-stop flights) instead of driving about 430 km to Concordia. The nearest lodge we know of is about 30 km from Corrientes airport; April is inside its season and its published rate is around US$ 5,100 per person for 5 nights and 4 days of fishing, with the airport transfer, licence and equipment listed as included by one agency. A premium lodge in the same area is about US$ 6,500. If you like, tell us your budget and whether the flight is a problem, and we will ask two or three places for exact dates and prices. Best regards, Alberto, Pescamapa.
+
+(Antes de mandarlo: la tarifa 5.100 es de 2026 y sale de agencias; hay que confirmarla con el lugar.)
 
 ## 7. Pendiente
 
-- Verificar los tiempos de traslado desde Buenos Aires y la tarifa 2027 de las alternativas que se elijan (sección 5).
-- Confirmar si Ña Negra pesca en Concordia y cuál es su tarifa.
-- Confirmar los formatos del paquete de Esquina (705 / 1.010 / 1.305).
-- Decidir si se prepara ficha de información pública para Ña Negra (hoy no existe).
+- Verificar lo de la sección 5 con el propio lugar o con un agente de navegación antes de ofrecer cualquiera.
+- Decidir si se prepara ficha de información pública para Dorados on the Fly y para Ña Negra (hoy no hay).
