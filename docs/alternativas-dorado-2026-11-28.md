@@ -41,7 +41,7 @@ Para comparar: el ticket estimado de La Zona Lodge es de 1.500 a 3.500 por perso
 | **Esquina (Hambaré)** | ≈ 600 km de Buenos Aires por ruta; Corrientes capital a 324 a 330 km, con colectivo directo (repo, 20/10 a 13/11). Traslado pago aparte |
 | **Ña Negra** | 130 km de Corrientes capital; desde Buenos Aires: no lo publica |
 
-Lectura: **Concordia es lo más cercano a Buenos Aires por ruta (430 km, sin vuelo)**, pero el Alto Paraná de Corrientes queda a **un vuelo directo y 30 a 45 minutos de ruta** (Itá Ibaté, Itatí, Suindá). Lo que cambia para el pescador es el costo del pasaje a Corrientes (sin documentar) y el traslado; no cambia mucho el tiempo total puerta a puerta. Esquina y el Iberá son las que quedan lejos.
+Lectura: **Concordia es lo más cercano a Buenos Aires por ruta (430 km, sin vuelo)**, pero el Alto Paraná de Corrientes queda a **un vuelo directo y 30 a 45 minutos de ruta** (Itá Ibaté, Itatí, Suindá). Lo que cambia para el pescador es el costo del pasaje a Corrientes (sin documentar) y el traslado; no cambia mucho el tiempo total puerta a puerta. **Corrección (28/11):** decir que Pirá o el Iberá «quedan lejos» exagera. Pirá está a 3,5 h por ruta del aeropuerto de Corrientes, del mismo orden que el tramo por ruta a Concordia (430 km); la diferencia es que antes hay un vuelo (más pasaje y horario), y el pescador cruza el Atlántico de todos modos. Pirá también ofrece ómnibus nocturno hasta Mercedes más 1 h 15 o pista privada. Los tiempos de vuelo y de manejo en horas completas no están en el repo (conocimiento general, sin verificar): no ponerlos en un mensaje sin confirmarlos. Lo único que queda realmente lejos es Esquina (≈ 600 km).
 
 ## 4. Qué hacer según cómo salga la consulta
 
