@@ -83,8 +83,8 @@ $modo = $aplicar ? 'APLICA' : 'SIMULACRO';
 
 // ---- 1. The card: must exist, once ---------------------------------------------------------------------------------------------------------
 $ids = get_posts( [ 'post_type' => 'pm_prestador', 'post_status' => 'any', 'title' => $nombre, 'numberposts' => 3, 'fields' => 'ids' ] );
-count( $ids ) > 1 && WP_CLI::error( "hay más de una ficha «$nombre»: " . implode( ',', $ids ) );
-! $ids && WP_CLI::error( "no existe la ficha «$nombre»: este script solo suma fotos a una ficha existente" );
+count( $ids ) > 1 && WP_CLI::error( "hay más de una ficha «{$nombre}»: " . implode( ',', $ids ) );
+! $ids && WP_CLI::error( "no existe la ficha «{$nombre}»: este script solo suma fotos a una ficha existente" );
 $pid = (int) $ids[0];
 $gal_antes = array_values( array_filter( array_map( 'intval', (array) ( pm_campo( 'fotos', $pid ) ?: [] ) ) ) );
 $notas     = (string) pm_campo( 'notas', $pid );
@@ -101,7 +101,7 @@ foreach ( $fotos as $n => $f ) {
 	if ( ! $att && ! is_file( $ruta ) ) {
 		WP_CLI::error( "falta {$f['archivo']} en $carpeta" );
 	}
-	WP_CLI::log( '  foto ' . ( $n + 1 ) . " ({$f['archivo']}): " . ( $att ? "adjunto #$att ya cargado, se reutiliza" : 'por cargar (' . size_format( filesize( $ruta ) ) . ')' ) . " | título «{$f['titulo']}» | crédito «$autor», origen $origen" );
+	WP_CLI::log( '  foto ' . ( $n + 1 ) . " ({$f['archivo']}): " . ( $att ? "adjunto #$att ya cargado, se reutiliza" : 'por cargar (' . size_format( filesize( $ruta ) ) . ')' ) . " | título «{$f['titulo']}» | crédito «{$autor}», origen $origen" );
 	foreach ( $f['alt'] as $i => $a ) {
 		$antes = $att ? (string) get_post_meta( $att, "_pm_alt_$i", true ) : '';
 		WP_CLI::log( "      alt $i" . ( $antes === $a ? ' (sin cambios)' : '' ) . ": $a" );
