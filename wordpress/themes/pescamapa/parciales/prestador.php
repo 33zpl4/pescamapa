@@ -28,12 +28,12 @@ $filas = [
 	<?php endif; ?>
 	<?php if ( $r['fotos'] ) : ?>
 		<div class="galeria">
-			<?php echo pm_foto( $r['fotos'][0], $r['nombre'], '(max-width: 720px) 100vw, 320px', [ 'clase' => 'portada' ] ); // phpcs:ignore -- escaped inside ?>
+			<?php echo pm_foto( $r['fotos'][0], pm_alt_foto( (int) $r['fotos'][0], pm_lang(), $r['nombre'] ), '(max-width: 720px) 100vw, 320px', [ 'clase' => 'portada' ] ); // phpcs:ignore -- escaped inside ?>
 			<?php $mini = array_slice( $r['fotos'], 1, 3 ); ?>
 			<?php if ( $mini ) : ?>
 				<div class="miniaturas">
 					<?php foreach ( $mini as $f ) {
-						echo pm_foto( (int) $f, $r['nombre'], '110px', [ 'clase' => 'mini', 'tamano' => 'medium' ] ); // phpcs:ignore -- escaped inside
+						echo pm_foto( (int) $f, pm_alt_foto( (int) $f, pm_lang(), $r['nombre'] ), '110px', [ 'clase' => 'mini', 'tamano' => 'medium' ] ); // phpcs:ignore -- escaped inside
 					} ?>
 				</div>
 			<?php endif; ?>
