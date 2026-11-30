@@ -2128,8 +2128,8 @@ jobs:
           # Invalid values are ignored silently: nothing preselected, nothing carried.
           curl -sS -o page.html "$URL/armar-viaje/?fecha_desde=2020-01-01&fecha_hasta=2999-01-01&flexibilidad=inventada&modalidad=inventada&equipo_propio=inventado&via=otra"
           no_tiene "asistente: fechas pasada y lejana ignoradas" 'value="(2020-01-01|2999-01-01)"'
-          no_tiene "asistente: flexibilidad inventada ignorada" 'name="flexibilidad"[^>]*checked'
-          no_tiene "asistente: modalidad y equipo inventados ignorados" 'name="(modalidad|equipo_propio)"[^>]*checked'
+          no_tiene "asistente: flexibilidad inventada ignorada" '<input[^>]*name="flexibilidad"[^>]*checked'
+          no_tiene "asistente: modalidad y equipo inventados ignorados" '<input[^>]*name="(modalidad|equipo_propio)"[^>]*checked'
           no_tiene "asistente: via distinto de «asistente» no se lleva" 'name="pm_via"'
           tiene "asistente: «Afinar» sigue cerrado" '<details class="afinar">'
           curl -sS -o page.html "$URL/armar-viaje/?fecha_desde=2027-02-30&fecha_hasta=$FD1"
