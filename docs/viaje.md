@@ -152,3 +152,5 @@ Pendiente (no hecho): el envío automático del correo de registro al operador (
 
 **Qué no se verificó:** nada de esto corrió en vivo ni en Test WordPress; el precompletado, el meta `via_asistente` y las secciones nuevas tienen pruebas escritas en `test-wp.yml` que el dueño dispara. Ningún agente real (ChatGPT, Claude) probó el enlace todavía.
 
+
+**Aplicado el 30/11/2026 (puntos 1, 3 y 4 de los problemas y el 3 de «cambio mínimo»):** el label del honeypot dice «Dejá este campo vacío» / «Leave this empty» / «Deixe este campo vazio» (`viaje.trampa`, en el formulario, en la tarjeta de las guías y en el de zonas de pique; sigue `aria-hidden`, fuera de pantalla, `tabindex=-1`); la leyenda del contacto lleva «(uno de los dos es obligatorio)» (`viaje.contacto.oblig`; la tarjeta corta no tiene esa leyenda); `robots.txt` permite `/wp-admin/admin-post.php` a los asistentes nombrados y al bloque general. Siguen **sin tocar**: límite por IP, los 4 s y la página de «gracias».

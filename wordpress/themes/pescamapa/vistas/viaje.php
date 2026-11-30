@@ -157,7 +157,7 @@ get_header(); ?>
 							</div>
 						</div>
 						<fieldset class="opciones contacto-via">
-							<legend><?php pm_e( 'viaje.contacto' ); ?></legend>
+							<legend><?php pm_e( 'viaje.contacto' ); ?> <small><?php pm_e( 'viaje.contacto.oblig' ); ?></small></legend>
 							<div class="chips-radio">
 								<?php foreach ( [ 'email', 'whatsapp' ] as $c ) : ?>
 									<span><input type="radio" name="contacto_via" id="viaje-via-<?php echo esc_attr( $c ); ?>" value="<?php echo esc_attr( $c ); ?>"<?php checked( $via, $c ); ?>><label for="viaje-via-<?php echo esc_attr( $c ); ?>"><?php pm_e( "viaje.via.{$c}" ); ?></label></span>

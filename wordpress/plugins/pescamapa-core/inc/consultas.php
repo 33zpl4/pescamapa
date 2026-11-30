@@ -71,7 +71,7 @@ function pm_consulta_ocultos( string $tipo, array $extra = [] ): string {
 		$html .= '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">';
 	}
 	// Honeypot: people never see it, bots fill it.
-	$html .= '<div class="pm-trampa" aria-hidden="true"><label>Web <input type="text" name="pm_web" tabindex="-1" autocomplete="off"></label></div>';
+	$html .= '<div class="pm-trampa" aria-hidden="true"><label>' . esc_html( pm_t( 'viaje.trampa' ) ) . ' <input type="text" name="pm_web" tabindex="-1" autocomplete="off"></label></div>';
 	return $html;
 }
 

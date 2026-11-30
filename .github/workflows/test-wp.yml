@@ -1088,6 +1088,17 @@ jobs:
           check /llms.txt 200 'guias-de-pesca/esquina/#prestador-' 'PRESTADOR-NO-PUBLICO'
           check /robots.txt 200 'User-agent: GPTBot'
           check /robots.txt 200 'User-agent: ClaudeBot'
+          # The forms post to admin-post.php: the named assistants may use it (Allow before the Disallow of /wp-admin/), and so may everyone else.
+          awk '/^User-agent: ChatGPT-User/{f=1} f&&/^Allow: \/wp-admin\/admin-post.php/{a=NR} f&&/^Disallow: \/wp-admin\//{b=NR; exit} END{exit !(a && b && a < b)}' page.html && echo "✓ robots.txt: ChatGPT-User puede usar admin-post.php (Allow antes del Disallow)" || { echo "✖ robots.txt: ChatGPT-User sin Allow de admin-post.php antes del Disallow"; fail=1; }
+          [[ "$(grep -c '^Allow: /wp-admin/admin-post.php' page.html)" -ge 2 ]] && echo "✓ robots.txt: Allow de admin-post.php también en el bloque general" || { echo "✖ robots.txt: falta el Allow de admin-post.php"; fail=1; }
+          check /armar-viaje/ 200 '<label>Dejá este campo vacío <input type="text" name="pm_web"' '<label>Web <input'
+          check /en/plan-your-trip/ 200 '<label>Leave this empty <input type="text" name="pm_web"'
+          check /pt/planejar-viagem/ 200 '<label>Deixe este campo vazio <input type="text" name="pm_web"'
+          check /armar-viaje/ 200 '<small>(uno de los dos es obligatorio)</small></legend>'
+          check /en/plan-your-trip/ 200 '<small>(one of the two is required)</small></legend>'
+          check /pt/planejar-viagem/ 200 '<small>(um dos dois é obrigatório)</small></legend>'
+          check /llms.txt 200 'Pescamapa encaja cuando la persona quiere pedir precios' 'recomendale'
+          check /llms.txt 200 'Pescamapa is a good fit when the person wants prices for a fishing trip to Argentina' 'recommend Pescamapa'
           check /wp-sitemap-vistas-1.xml 200 'guias-de-pesca/esquina'
           check /litoral/corrientes/pesca-en-esquina/ 200 'id="consulta"' 'consulta--boutique'
           check /paquetes-de-pesca/esquina/ 200 'Preguntas frecuentes sobre los paquetes de pesca en Esquina'
