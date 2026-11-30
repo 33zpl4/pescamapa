@@ -119,6 +119,18 @@ function pm_destino_ruta( int $post_id ): ?array {
 }
 
 /**
+ * Retired guide URLs (path with the language prefix) → [ clave, language ] of the guide that replaced them. The target is looked up by clave,
+ * so a later slug change of the live guide does not break the redirect.
+ * @return array<string, array{0: string, 1: string}>
+ */
+function pm_urls_retiradas(): array {
+	return [
+		'/patagonia/neuquen/pesca-en-junin-de-los-andes/'      => [ 'san-martin-junin', 'es' ],
+		'/en/patagonia/neuquen/fishing-in-junin-de-los-andes/' => [ 'san-martin-junin', 'en' ],
+	];
+}
+
+/**
  * Permalink of the published note of this language whose slug (or clave) is closest to a slug that returned 404, or '' when none is
  * close enough. "Close" = the clave itself, or an edit distance of at most 3 with a single best candidate (a dropped or added short
  * word, a typo). Anything looser stays a 404: a wrong redirect is worse than an honest "not found".
@@ -150,6 +162,17 @@ add_action( 'template_redirect', function () {
 	if ( 'creditos' === get_query_var( 'pm_vista' ) ) {
 		wp_safe_redirect( pm_url_inicio( get_query_var( 'pm_lang' ) ?: 'es' ), 301 );
 		exit;
+	}
+	// A guide that was merged into another one (30/10/2026: Junín and San Martín became one guide) keeps its old URL alive with a 301:
+	// Search Console still crawled the old address on 27/11/2026 and reported it as 404.
+	if ( is_404() ) {
+		$ruta = trailingslashit( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ) );
+		$viva = pm_urls_retiradas()[ $ruta ] ?? null;
+		$dest = $viva ? pm_buscar( 'pm_destino', $viva[0], $viva[1] ) : null;
+		if ( $dest ) {
+			wp_safe_redirect( get_permalink( $dest ), 301 );
+			exit;
+		}
 	}
 	// A note URL that does not exist but is almost one that does (25/11/2026: an assistant linked /notas/cuanto-cuesta-viaje-pesca-argentina-2026-27/,
 	// without the «de» of the real slug) goes to the real note with a 301 instead of a 404. See pm_nota_parecida().
