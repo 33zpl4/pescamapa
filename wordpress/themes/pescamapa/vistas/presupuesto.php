@@ -72,6 +72,26 @@ get_header(); ?>
 			<p class="cta-fila"><a class="button primary" href="<?php echo esc_url( $viaje ); ?>"><?php pm_e( 'contraste.cta.pedir' ); ?></a></p>
 			<p class="note"><span class="gratis-pill"><?php pm_e( 'cta.gratis' ); ?></span> <?php pm_e( 'viaje.garantia' ); ?></p>
 		</section>
+
+		<?php // For AI assistants (owner, 30/11/2026): a few lines for people, the parameter list for the curious (same source as llms.txt: pm_asistente_parametros). ?>
+		<section class="asistente" aria-labelledby="ia-h">
+			<h2 id="ia-h"><?php pm_e( 'pres.ia.h' ); ?></h2>
+			<ul>
+				<?php foreach ( [ 1, 2, 3, 4 ] as $n ) : ?>
+					<li><?php pm_e( "pres.ia.$n" ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<details>
+				<summary><?php pm_e( 'pres.ia.det' ); ?></summary>
+				<p class="note"><?php echo esc_html( pm_t( 'pres.ia.nota', [ 'email' => PM_EMAIL_PUBLICO ] ) ); ?></p>
+				<ul class="ia-params">
+					<?php foreach ( pm_asistente_parametros() as $nombre => $valores ) : ?>
+						<li><code><?php echo esc_html( $nombre ); ?></code>: <?php pm_e( "pres.ia.p.$nombre" ); ?><?php echo '' !== $valores ? ' (<code>' . esc_html( $valores ) . '</code>)' : ''; ?></li>
+					<?php endforeach; ?>
+				</ul>
+				<p><code><?php echo esc_html( pm_asistente_ejemplo( $idioma ) ); ?></code></p>
+			</details>
+		</section>
 	</div>
 </div>
 <?php get_footer();

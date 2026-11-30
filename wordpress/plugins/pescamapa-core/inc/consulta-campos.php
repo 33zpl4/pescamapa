@@ -17,7 +17,7 @@ const PM_CONSULTA_MAX_TAMBIEN = 5;
 // --- What was typed before an error ---------------------------------------------------
 
 /** Posted names kept to refill the form after a validation error. */
-const PM_CONSULTA_PREVIO = [ 'nombre', 'contacto', 'contacto_via', 'contacto_email', 'contacto_tel', 'cuando', 'personas', 'pescadores', 'acompanantes', 'fecha_desde', 'fecha_hasta', 'flexibilidad', 'estadia', 'presupuesto', 'equipo_propio', 'duracion', 'experiencia', 'alojamiento', 'modalidad', 'especie', 'pais', 'mensaje', 'pm_destino' ];
+const PM_CONSULTA_PREVIO = [ 'nombre', 'contacto', 'contacto_via', 'contacto_email', 'contacto_tel', 'cuando', 'personas', 'pescadores', 'acompanantes', 'fecha_desde', 'fecha_hasta', 'flexibilidad', 'estadia', 'presupuesto', 'equipo_propio', 'duracion', 'experiencia', 'alojamiento', 'modalidad', 'especie', 'pais', 'mensaje', 'pm_destino', 'pm_via' ];
 
 /** Keeps what was typed (no spam fields, nothing internal) for 30 minutes; returns the token for the redirect. */
 function pm_consulta_guardar_previo( array $errores ): string {
@@ -210,8 +210,9 @@ function pm_consulta_mes_etiqueta( string $ym, string $idioma ): string {
 /**
  * Dates as two native date inputs (the system calendar on every phone and desktop), the flexibility chips and,
  * for the long form, the month chips ("I do not know yet"). Without JavaScript everything is visible.
+ * $inicial: starting values by field name (fecha_desde, fecha_hasta, flexibilidad: already validated, from the URL); what came back after an error wins.
  */
-function pm_campos_fechas( bool $largo, string $prefijo = 'viaje' ): void {
+function pm_campos_fechas( bool $largo, string $prefijo = 'viaje', array $inicial = [] ): void {
 	$hoy   = wp_date( 'Y-m-d' );
 	$limite = wp_date( 'Y-m-d', strtotime( '+2 years', time() ) );
 	echo '<div class="fechas-bloque" data-fechas role="group" aria-labelledby="' . esc_attr( $prefijo ) . '-fechas-t">';
@@ -224,11 +225,11 @@ function pm_campos_fechas( bool $largo, string $prefijo = 'viaje' ): void {
 			esc_html( pm_t( "viaje.{$que}" ) ),
 			esc_attr( $hoy ),
 			esc_attr( $limite ),
-			esc_attr( pm_previo( $campo ) )
+			esc_attr( pm_previo( $campo, (string) ( $inicial[ $campo ] ?? '' ) ) )
 		);
 	}
 	echo '</div>' . ( $largo ? '<small class="ayuda">' . esc_html( pm_t( 'viaje.fechas.ayuda' ) ) . '</small>' : '' ) . '</div>';
-	pm_chips( 'flexibilidad', 'flexibilidad', pm_t( 'viaje.flex' ), pm_previo( 'flexibilidad' ), false, '', $largo ? null : [ 'exacta', 'dias', 'semana', 'mes' ], $prefijo );
+	pm_chips( 'flexibilidad', 'flexibilidad', pm_t( 'viaje.flex' ), pm_previo( 'flexibilidad', (string) ( $inicial['flexibilidad'] ?? '' ) ), false, '', $largo ? null : [ 'exacta', 'dias', 'semana', 'mes' ], $prefijo );
 	if ( $largo ) {
 		// Compact grid: short month names, the year once per group; the full "mes año" stays in the accessible name.
 		echo '<fieldset class="opciones meses" data-meses><legend>' . esc_html( pm_t( 'viaje.meses' ) ) . '</legend>';

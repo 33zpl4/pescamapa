@@ -634,6 +634,12 @@ footer .negocio a { color: var(--white); text-decoration: underline; text-underl
 .v-presupuesto .porque p { margin: 0 0 10px; }
 .v-presupuesto .para ul { padding-left: 20px; margin: 0; }
 .v-presupuesto .para li { margin-bottom: 8px; }
+.v-presupuesto .asistente ul { padding-left: 20px; margin: 0 0 12px; }
+.v-presupuesto .asistente li { margin-bottom: 6px; }
+.v-presupuesto .asistente details { margin-top: 8px; }
+.v-presupuesto .asistente summary { cursor: pointer; font-weight: 500; }
+.v-presupuesto .asistente .ia-params { font-size: var(--fs-small, 14px); }
+.v-presupuesto .asistente code { overflow-wrap: anywhere; word-break: break-word; }
 .v-presupuesto .faq h3 { font-size: var(--fs-h3); margin: 20px 0 6px; }
 .v-presupuesto .faq p { margin: 0; }
 .v-presupuesto .fin .cta-fila { margin: 0 0 12px; }

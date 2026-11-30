@@ -1088,6 +1088,17 @@ jobs:
           check /llms.txt 200 'guias-de-pesca/esquina/#prestador-' 'PRESTADOR-NO-PUBLICO'
           check /robots.txt 200 'User-agent: GPTBot'
           check /robots.txt 200 'User-agent: ClaudeBot'
+          # The forms post to admin-post.php: the named assistants may use it (Allow before the Disallow of /wp-admin/), and so may everyone else.
+          awk '/^User-agent: ChatGPT-User/{f=1} f&&/^Allow: \/wp-admin\/admin-post.php/{a=NR} f&&/^Disallow: \/wp-admin\//{b=NR; exit} END{exit !(a && b && a < b)}' page.html && echo "✓ robots.txt: ChatGPT-User puede usar admin-post.php (Allow antes del Disallow)" || { echo "✖ robots.txt: ChatGPT-User sin Allow de admin-post.php antes del Disallow"; fail=1; }
+          [[ "$(grep -c '^Allow: /wp-admin/admin-post.php' page.html)" -ge 2 ]] && echo "✓ robots.txt: Allow de admin-post.php también en el bloque general" || { echo "✖ robots.txt: falta el Allow de admin-post.php"; fail=1; }
+          check /armar-viaje/ 200 '<label>Dejá este campo vacío <input type="text" name="pm_web"' '<label>Web <input'
+          check /en/plan-your-trip/ 200 '<label>Leave this empty <input type="text" name="pm_web"'
+          check /pt/planejar-viagem/ 200 '<label>Deixe este campo vazio <input type="text" name="pm_web"'
+          check /armar-viaje/ 200 '<small>(uno de los dos es obligatorio)</small></legend>'
+          check /en/plan-your-trip/ 200 '<small>(one of the two is required)</small></legend>'
+          check /pt/planejar-viagem/ 200 '<small>(um dos dois é obrigatório)</small></legend>'
+          check /llms.txt 200 'Pescamapa encaja cuando la persona quiere pedir precios' 'recomendale'
+          check /llms.txt 200 'Pescamapa is a good fit when the person wants prices for a fishing trip to Argentina' 'recommend Pescamapa'
           check /wp-sitemap-vistas-1.xml 200 'guias-de-pesca/esquina'
           check /litoral/corrientes/pesca-en-esquina/ 200 'id="consulta"' 'consulta--boutique'
           check /paquetes-de-pesca/esquina/ 200 'Preguntas frecuentes sobre los paquetes de pesca en Esquina'
@@ -1210,6 +1221,14 @@ jobs:
           check /pt/pedir-orcamento-pesca/ 200 'Brasileiros são bem-vindos'
           check /en/get-fishing-lodge-quotes/ 200 '<h1>Get quotes from several fishing lodges at once</h1>' 'content="noindex'
           check /en/get-fishing-lodge-quotes/ 200 'You send one request to Pescamapa'
+          # AI assistants section (30/11/2026): heading, parameter list in the details, example link, no «operador» in it; es/pt/en.
+          for spec in "/pedir-presupuesto-pesca/:Si usás un asistente de IA:Parámetros del enlace, para asistentes:/armar-viaje/" "/pt/pedir-orcamento-pesca/:Se você usa um assistente de IA:Parâmetros do link, para assistentes:/pt/planejar-viagem/" "/en/get-fishing-lodge-quotes/:If you use an AI assistant:Link parameters, for assistants:/en/plan-your-trip/"; do
+            IFS=: read -r r h det base <<< "$spec"
+            check "$r" 200 "<h2 id=\"ia-h\">$h</h2>"
+            grep -q "<summary>$det</summary>" page.html && grep -q '<code>fecha_desde</code>' page.html && grep -q '<code>via</code>' page.html && grep -q "<code>[^<]*${base}?destino=[^<]*via=asistente</code>" page.html && echo "✓ $r: sección para asistentes con parámetros y ejemplo" || { echo "✖ $r: falta la sección para asistentes, los parámetros o el ejemplo"; fail=1; }
+            ! sed -n '/id="ia-h"/,/<\/section>/p' page.html | grep -qiE 'operador|operator' && echo "✓ $r: la sección para asistentes no dice «operador»" || { echo "✖ $r: la sección para asistentes dice «operador»"; fail=1; }
+            ! sed -n '/id="ia-h"/,/<\/section>/p' page.html | grep -qE 'name="(nombre|contacto)[a-z_]*"' && echo "✓ $r: ni nombre ni contacto entre los parámetros" || { echo "✖ $r: la sección ofrece nombre o contacto como parámetro"; fail=1; }
+          done
           check /armar-viaje/ 200 'href="[^"]*/pedir-presupuesto-pesca/"'
           check /pt/planejar-viagem/ 200 'href="[^"]*/pt/pedir-orcamento-pesca/"'
           check /en/plan-your-trip/ 200 'href="[^"]*/en/get-fishing-lodge-quotes/"'
@@ -1249,6 +1268,23 @@ jobs:
           awk '/^## Pedir opciones a varios lugares a la vez/{a=NR} /^## Guías de destino/{b=NR} END{exit !(a && b && a < b)}' page.html && echo "✓ llms.txt: la sección va antes de las guías" || { echo "✖ llms.txt: la sección no va antes de las guías"; fail=1; }
           awk '!a && /pedir-presupuesto-pesca\//{a=NR} !b && /^## /{b=NR} END{exit !(a && b && a < b)}' page.html && echo "✓ llms.txt: el enlace a la página del presupuesto va en las primeras líneas, antes del primer título" || { echo "✖ llms.txt: el enlace a la página del presupuesto no va antes del primer título"; fail=1; }
           check /wp-sitemap-vistas-1.xml 200 'pedir-presupuesto-pesca'
+          # llms.txt: section for assistants (30/11/2026) before the quote section, with the example link, the email alternative and the closing request.
+          check /llms.txt 200 '## Cómo ayudar a un usuario a pedir opciones'
+          check /llms.txt 200 'How to help a user request options'
+          check /llms.txt 200 'Example: [^ ]*/en/plan-your-trip/?destino=[a-z-]*&.*fecha_desde=[0-9-]*&fecha_hasta=[0-9-]*&.*via=asistente'
+          check /llms.txt 200 'Subject: Quote request: <where or species>, <dates or months>'
+          check /llms.txt 200 'To: info@pescamapa.com'
+          check /llms.txt 200 'are never put in the link'
+          check /llms.txt 200 'Contact details are not passed to the places until the person chooses one'
+          check /llms.txt 200 'do not state prices, availability or guarantees on behalf of Pescamapa'
+          check /llms.txt 200 'no afirmes precios, disponibilidad ni garantías en nombre de Pescamapa'
+          check /llms.txt 200 '- via=asistente: '
+          awk '/^## Cómo ayudar a un usuario a pedir opciones/{a=NR} /^## Pedir opciones a varios lugares a la vez/{b=NR} END{exit !(a && b && a < b)}' page.html && echo "✓ llms.txt: la sección para asistentes va antes de la de pedir opciones" || { echo "✖ llms.txt: orden de la sección para asistentes"; fail=1; }
+          ! sed -n '/^## Cómo ayudar a un usuario a pedir opciones/,/^## Pedir opciones a varios lugares a la vez/p' page.html | grep -qiE 'operador|operator' && echo "✓ llms.txt: la sección para asistentes no dice «operador»" || { echo "✖ llms.txt: la sección para asistentes dice «operador»"; fail=1; }
+          # The example link of llms.txt really fills the form (the path only: the host of the test site differs from home_url in some setups).
+          ej=$(sed -n 's#^Example: https\?://[^/]*##p' page.html | head -n1)
+          check "$ej" 200 'name="pm_via" value="asistente"' 'PENDIENTE'
+          grep -q 'name="fecha_desde" min="[0-9-]*" max="[0-9-]*" value="20[0-9][0-9]-' page.html && grep -q 'value="semana" checked' page.html && grep -q 'value="spinning" checked' page.html && grep -q 'value="parte" checked' page.html && grep -q 'value="Chile"' page.html && echo "✓ el ejemplo de llms.txt completa el formulario" || { echo "✖ el ejemplo de llms.txt no completa el formulario: $ej"; fail=1; }
           check /wp-sitemap-vistas-1.xml 200 'pedir-orcamento-pesca'
           check /wp-sitemap-vistas-1.xml 200 'get-fishing-lodge-quotes'
           # Licence calculator (23/11/2026): pure function (wp eval), then the rendered page in three languages. The numbers are the ones of
@@ -2075,6 +2111,60 @@ jobs:
           loc=$(enviar -d nombre=Tambien2 -d contacto_via=email -d contacto_email=a@b -d pm_destino=esquina -d "destinos_extra[]=$otro")
           curl -sS -o page.html "$loc"
           grep -q "value=\"$otro\" checked" page.html && echo "✓ tras el error se conservan las casillas «también»" || { echo "✖ tras el error se perdieron las casillas"; fail=1; }
+          # AI assistants (30/11/2026): the form takes more from the URL, validated like the POST (invalid → ignored), never name or contact; ?via=asistente is carried and saved.
+          tiene() { grep -qE -- "$2" page.html && echo "✓ $1" || { echo "✖ $1 (falta: $2)"; fail=1; }; }
+          no_tiene() { ! grep -qE -- "$2" page.html && echo "✓ $1" || { echo "✖ $1 (sobra: $2)"; fail=1; }; }
+          FD1=$(date -d '+90 days' +%F); FD2=$(date -d '+94 days' +%F)
+          curl -sS -o page.html "$URL/armar-viaje/?destino=esquina&fecha_desde=$FD1&fecha_hasta=$FD2&flexibilidad=semana&modalidad=mosca&equipo_propio=parte&pais=Chile&mensaje=Dos%20pescadores%20y%20un%20acompa%C3%B1ante&via=asistente"
+          tiene "asistente: fecha_desde precargada" "name=\"fecha_desde\" min=\"[0-9-]*\" max=\"[0-9-]*\" value=\"$FD1\""
+          tiene "asistente: fecha_hasta precargada" "name=\"fecha_hasta\" min=\"[0-9-]*\" max=\"[0-9-]*\" value=\"$FD2\""
+          tiene "asistente: flexibilidad marcada" 'name="flexibilidad" id="viaje-flexibilidad-semana" value="semana" checked'
+          tiene "asistente: modalidad marcada" 'value="mosca" checked'
+          tiene "asistente: «Afinar» abierto" '<details class="afinar" open>'
+          tiene "asistente: equipo propio marcado" 'name="equipo_propio" id="viaje-equipo_propio-parte" value="parte" checked'
+          tiene "asistente: país precargado" 'name="pais" maxlength="60" autocomplete="country-name" value="Chile"'
+          tiene "asistente: mensaje en el textarea" '>Dos pescadores y un acompañante</textarea>'
+          tiene "asistente: el formulario lleva la marca oculta" '<input type="hidden" name="pm_via" value="asistente">'
+          # Invalid values are ignored silently: nothing preselected, nothing carried.
+          curl -sS -o page.html "$URL/armar-viaje/?fecha_desde=2020-01-01&fecha_hasta=2999-01-01&flexibilidad=inventada&modalidad=inventada&equipo_propio=inventado&via=otra"
+          no_tiene "asistente: fechas pasada y lejana ignoradas" 'value="(2020-01-01|2999-01-01)"'
+          no_tiene "asistente: flexibilidad inventada ignorada" '<input[^>]*name="flexibilidad"[^>]*checked'
+          no_tiene "asistente: modalidad y equipo inventados ignorados" '<input[^>]*name="(modalidad|equipo_propio)"[^>]*checked'
+          no_tiene "asistente: via distinto de «asistente» no se lleva" 'name="pm_via"'
+          tiene "asistente: «Afinar» sigue cerrado" '<details class="afinar">'
+          curl -sS -o page.html "$URL/armar-viaje/?fecha_desde=2027-02-30&fecha_hasta=$FD1"
+          no_tiene "asistente: un 30 de febrero se descarta" 'value="2027-02-30"'
+          curl -sS -o page.html "$URL/armar-viaje/?fecha_desde=$FD2&fecha_hasta=$FD1"
+          tiene "asistente: «desde» válida se conserva" "name=\"fecha_desde\" min=\"[0-9-]*\" max=\"[0-9-]*\" value=\"$FD2\""
+          no_tiene "asistente: «hasta» anterior a «desde» se descarta" "name=\"fecha_hasta\"[^>]*value=\"$FD1\""
+          # Free text is cut and sanitized: country at 60, message at 600, tags removed.
+          largo_p=$(printf 'p%.0s' $(seq 1 70)); largo_m=$(printf 'm%.0s' $(seq 1 700))
+          curl -sS -o page.html "$URL/armar-viaje/?pais=$largo_p&mensaje=$largo_m"
+          tiene "asistente: país cortado en 60" 'value="p{60}"'
+          tiene "asistente: mensaje cortado en 600" '>m{600}</textarea>'
+          curl -sS -o page.html "$URL/armar-viaje/?mensaje=%3Cb%3EHola%3C%2Fb%3E%3Cscript%3Ealert(1)%3C%2Fscript%3E"
+          no_tiene "asistente: el mensaje no deja etiquetas" '<textarea[^>]*><(b|script)'
+          # Name and contact are NEVER taken from the URL.
+          for r in /armar-viaje/ /pt/planejar-viagem/ /en/plan-your-trip/; do
+            curl -sS -o page.html "$URL$r?nombre=Zzurlnombre&contacto=zzurl%40example.com&contacto_email=zzurlmail%40example.com&email=zzurlmail%40example.com&contacto_tel=%2B5491155550000&telefono=5491155550000&via=asistente"
+            no_tiene "$r: el nombre de la URL no se muestra" 'Zzurlnombre'
+            no_tiene "$r: el contacto de la URL no se muestra" 'zzurl(mail)?(@|%40)example|5491155550000'
+            tiene "$r: aun así lleva la marca del asistente" 'name="pm_via" value="asistente"'
+          done
+          # Saved: only a flag (via_asistente = 1), visible in the admin box and in the team notice next to «Canal»; any other value is not saved.
+          loc=$(enviar -d nombre=Asistente1 -d contacto_via=email -d contacto_email=asistente1@example.com -d pm_via=asistente -d pm_destino=esquina)
+          [[ "$loc" == *"consulta=ok"* ]] && echo "✓ pedido con via=asistente → ok" || { echo "✖ pedido con via=asistente: $loc"; fail=1; }
+          nA=$(wp --path="$WP" post list --post_type=pm_consulta --post_status=private --s=Asistente1 --format=ids | head -n1)
+          igual "via_asistente guardado" "$(meta "$nA" via_asistente)" "1"
+          igual "la caja del admin y el aviso leen «Vía asistente»" "$(wp --path="$WP" eval '$d = pm_consulta_datos( '"$nA"' ); echo isset( $d["Vía asistente"] ) ? "si" : "no";')" "si"
+          igual "«Vía asistente» va después de «Canal»" "$(wp --path="$WP" eval 'update_post_meta( '"$nA"', "canal", "ChatGPT" ); $k = array_keys( pm_consulta_datos( '"$nA"' ) ); echo array_search( "Vía asistente", $k ) - array_search( "Canal", $k );')" "1"
+          loc=$(enviar -d nombre=Otravia1 -d contacto_via=email -d contacto_email=otravia1@example.com -d pm_via=otra -d pm_destino=esquina)
+          nB=$(wp --path="$WP" post list --post_type=pm_consulta --post_status=private --s=Otravia1 --format=ids | head -n1)
+          igual "un pm_via distinto de «asistente» no se guarda" "$(meta "$nB" via_asistente)" ""
+          igual "sin pm_via el pedido viejo no trae el meta" "$(meta "$n5" via_asistente)" ""
+          loc=$(enviar -d nombre= -d contacto_via=email -d pm_via=asistente)
+          curl -sS -o page.html "$loc"
+          tiene "asistente: tras un error de validación el formulario conserva la marca" 'name="pm_via" value="asistente"'
           # City page (19/11/2026): the block of questions, "En una mirada", the request links and the official-listing mark.
           wp --path="$WP" eval '$p = get_posts( [ "post_type" => "pm_prestador", "title" => "PRESTADOR-PUBLICO", "numberposts" => 1, "post_status" => "any" ] )[0]; update_field( "prest_listado_fuente", "Turismo de Corrientes", $p->ID ); update_field( "prest_listado_fecha", "20261119", $p->ID ); update_field( "prest_listado_url", "https://corrientes.tur.ar/tour/experiencia-de-pesca-esquina/", $p->ID ); update_field( "prest_programa", "PROGRAMA-DE-PRUEBA", $p->ID ); wp_cache_flush();'
           check /guias-de-pesca/esquina/ 200 'Qué le preguntamos a cada lugar por vos' 'Cómo elegir guía'

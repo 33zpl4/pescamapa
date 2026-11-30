@@ -6,6 +6,9 @@
  * ?destino=<clave>&especie=<clave> preselect the fields (links from notes and guides). The trip cost estimator (/cuanto-cuesta-viaje-de-pesca/)
  * also sends ?pescadores=<1-99>&acompanantes=<0-30>&estadia=<key>&presupuesto=<key>; each is whitelisted like a posted value and never wins over
  * what came back after a validation error.
+ * AI assistants (docs/viaje.md → «Asistentes de IA») also send fecha_desde, fecha_hasta (Y-m-d), flexibilidad, modalidad, equipo_propio, pais (≤ 60),
+ * mensaje (≤ 600) and via=asistente. Every value goes through the same validators the POST uses; an invalid one is ignored silently.
+ * Name and contact are NEVER read from the URL (personal data stays out of links, logs and assistant history): the person types them.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -23,9 +26,18 @@ $especie = sanitize_key( $_GET['especie'] ?? '' );
 $especie = isset( $especies[ $especie ] ) ? $especie : '';
 
 // Prefill from the URL (estimator): numbers inside the form's limits, option keys that exist in ui.json "opciones". Anything else is ignored.
-$get_opcion = function ( string $lista ) {
-	$k = sanitize_key( $_GET[ $lista ] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification -- read-only prefill, nothing is saved
+$get_opcion = function ( string $param, string $lista = '' ) {
+	$k = sanitize_key( $_GET[ $param ] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification -- read-only prefill, nothing is saved
+	$lista = $lista ?: $param;
 	return isset( pm_ui()['opciones'][ $lista ][ $k ] ) ? $k : '';
+};
+$get_texto = function ( string $param, int $max, bool $largo = false ): string {
+	$t = $_GET[ $param ] ?? ''; // phpcs:ignore WordPress.Security.NonceVerification -- read-only prefill, nothing is saved
+	if ( ! is_string( $t ) ) {
+		return '';
+	}
+	$t = wp_unslash( $t );
+	return mb_substr( $largo ? sanitize_textarea_field( $t ) : sanitize_text_field( $t ), 0, $max );
 };
 $inicial = [
 	'pescadores'   => (string) pm_consulta_entero( $_GET['pescadores'] ?? null, 1, PM_CONSULTA_MAX_PESCADORES, 1 ), // phpcs:ignore WordPress.Security.NonceVerification
@@ -33,6 +45,19 @@ $inicial = [
 ];
 $estadia_url      = $get_opcion( 'estadia' );
 $presupuesto_url  = $get_opcion( 'presupuesto' );
+$modalidad_url    = $get_opcion( 'modalidad' );
+$equipo_url       = $get_opcion( 'equipo_propio', 'traeequipo' );
+$pais_url         = $get_texto( 'pais', 60 );
+$mensaje_url      = $get_texto( 'mensaje', 600, true );
+// Dates: same rules as the POST (a real date, not in the past, within two years; "hasta" before "desde" is dropped).
+$fechas_url = [
+	'fecha_desde'  => pm_consulta_fecha( $get_texto( 'fecha_desde', 10 ) ),
+	'fecha_hasta'  => pm_consulta_fecha( $get_texto( 'fecha_hasta', 10 ) ),
+	'flexibilidad' => $get_opcion( 'flexibilidad' ),
+];
+if ( $fechas_url['fecha_desde'] && $fechas_url['fecha_hasta'] && $fechas_url['fecha_hasta'] < $fechas_url['fecha_desde'] ) {
+	$fechas_url['fecha_hasta'] = '';
+}
 
 $errores = pm_consulta_previo()['errores'];
 $v       = 'pm_previo';
@@ -41,6 +66,8 @@ $destino = $v( 'pm_destino' ) ?: $destino;
 $especie = $v( 'especie' ) ?: $especie;
 // "También me sirven": what came back after an error wins over ?tambien=a,b from the city pages.
 $tambien = pm_previo_lista( 'destinos_extra' ) ?: pm_consulta_destinos_extra( is_string( $_GET['tambien'] ?? null ) ? sanitize_text_field( wp_unslash( $_GET['tambien'] ) ) : '', $destino );
+// ?via=asistente (only that word counts): an assistant built this link; the form carries a hidden flag and the request is saved with it.
+$asistente = 'asistente' === $v( 'pm_via' ) || 'asistente' === sanitize_key( $_GET['via'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification
 $via     = 'whatsapp' === $v( 'contacto_via' ) ? 'whatsapp' : 'email';
 
 get_header(); ?>
@@ -67,7 +94,7 @@ get_header(); ?>
 					<p class="aviso error" role="alert"><?php echo esc_html( in_array( 'limite', $errores, true ) ? pm_t( 'viaje.err.limite' ) : pm_t( $errores && ! in_array( 'general', $errores, true ) ? 'viaje.error.campos' : 'viaje.error' ) ); ?></p>
 				<?php endif; ?>
 				<form class="pm-form" method="post" action="<?php echo esc_url( pm_consulta_url_envio() ); ?>" data-enviando="<?php echo esc_attr( pm_t( 'viaje.enviando' ) ); ?>">
-					<?php echo pm_consulta_ocultos( 'viaje' ); // phpcs:ignore -- escaped inside ?>
+					<?php echo pm_consulta_ocultos( 'viaje', $asistente ? [ 'pm_via' => 'asistente' ] : [] ); // phpcs:ignore -- escaped inside ?>
 					<p class="intro-form"><?php pm_e( 'viaje.intro' ); ?></p>
 
 					<fieldset class="paso">
@@ -99,18 +126,18 @@ get_header(); ?>
 					<fieldset class="paso">
 						<legend><span class="num" aria-hidden="true">2</span> <?php pm_e( 'viaje.paso2' ); ?></legend>
 						<?php
-						pm_campos_fechas( true );
+						pm_campos_fechas( true, 'viaje', $fechas_url );
 						pm_chips( 'estadia', 'estadia', pm_t( 'viaje.estadia' ), $v( 'estadia' ) ?: $estadia_url );
 						pm_campos_personas( 'viaje', true, $inicial );
 						pm_chips( 'presupuesto', 'presupuesto', pm_t( 'viaje.presupuesto' ), $v( 'presupuesto' ) ?: $presupuesto_url, false, pm_t( 'viaje.presupuesto.ayuda' ) );
-						pm_chips( 'traeequipo', 'equipo_propio', pm_t( 'viaje.equipo' ), $v( 'equipo_propio' ) );
+						pm_chips( 'traeequipo', 'equipo_propio', pm_t( 'viaje.equipo' ), $v( 'equipo_propio' ) ?: $equipo_url );
 						?>
 						<?php // Optional questions: closed by default, open when one has a value (data restored after an error). ?>
-						<details class="afinar"<?php echo $v( 'modalidad' ) . $v( 'alojamiento' ) . $v( 'experiencia' ) ? ' open' : ''; ?>>
+						<details class="afinar"<?php echo $v( 'modalidad' ) . $modalidad_url . $v( 'alojamiento' ) . $v( 'experiencia' ) ? ' open' : ''; ?>>
 							<summary><?php pm_e( 'viaje.afinar' ); ?></summary>
 							<div class="afinar-campos">
 								<?php
-								pm_chips( 'modalidad', 'modalidad', pm_t( 'viaje.modalidad' ), $v( 'modalidad' ) );
+								pm_chips( 'modalidad', 'modalidad', pm_t( 'viaje.modalidad' ), $v( 'modalidad' ) ?: $modalidad_url );
 								pm_chips( 'alojamiento', 'alojamiento', pm_t( 'viaje.alojamiento' ), $v( 'alojamiento' ) );
 								pm_chips( 'experiencia', 'experiencia', pm_t( 'viaje.experiencia' ), $v( 'experiencia' ) );
 								?>
@@ -126,11 +153,11 @@ get_header(); ?>
 								<?php echo pm_error_campo( 'nombre', 'err-nombre' ); // phpcs:ignore -- escaped inside ?>
 							</div>
 							<div class="campo"><label for="viaje-pais"><?php pm_e( 'viaje.pais' ); ?></label>
-								<input id="viaje-pais" name="pais" maxlength="60" autocomplete="country-name" value="<?php echo esc_attr( $v( 'pais' ) ); ?>">
+								<input id="viaje-pais" name="pais" maxlength="60" autocomplete="country-name" value="<?php echo esc_attr( $v( 'pais', $pais_url ) ); ?>">
 							</div>
 						</div>
 						<fieldset class="opciones contacto-via">
-							<legend><?php pm_e( 'viaje.contacto' ); ?></legend>
+							<legend><?php pm_e( 'viaje.contacto' ); ?> <small><?php pm_e( 'viaje.contacto.oblig' ); ?></small></legend>
 							<div class="chips-radio">
 								<?php foreach ( [ 'email', 'whatsapp' ] as $c ) : ?>
 									<span><input type="radio" name="contacto_via" id="viaje-via-<?php echo esc_attr( $c ); ?>" value="<?php echo esc_attr( $c ); ?>"<?php checked( $via, $c ); ?>><label for="viaje-via-<?php echo esc_attr( $c ); ?>"><?php pm_e( "viaje.via.{$c}" ); ?></label></span>
@@ -149,7 +176,7 @@ get_header(); ?>
 							</div>
 						</div>
 						<div class="campo"><label for="viaje-mensaje"><?php pm_e( 'viaje.mensaje' ); ?></label>
-							<textarea id="viaje-mensaje" name="mensaje" rows="4" maxlength="2000" aria-describedby="viaje-mensaje-a"><?php echo esc_textarea( $v( 'mensaje' ) ); ?></textarea>
+							<textarea id="viaje-mensaje" name="mensaje" rows="4" maxlength="2000" aria-describedby="viaje-mensaje-a"><?php echo esc_textarea( $v( 'mensaje', $mensaje_url ) ); ?></textarea>
 							<small id="viaje-mensaje-a"><?php pm_e( 'viaje.mensaje.ayuda' ); ?></small>
 						</div>
 					</fieldset>

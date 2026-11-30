@@ -43,7 +43,7 @@ const PM_CONSULTA_CAMPOS = [
 ];
 
 /** Metas saved from the newer form fields, not shown one by one (their summary is `cuando` / `personas`). */
-const PM_CONSULTA_METAS_EXTRA = [ 'fecha_desde', 'fecha_hasta', 'flexibilidad', 'meses', 'estadia', 'pescadores', 'acompanantes', 'contacto_via' ];
+const PM_CONSULTA_METAS_EXTRA = [ 'fecha_desde', 'fecha_hasta', 'flexibilidad', 'meses', 'estadia', 'pescadores', 'acompanantes', 'contacto_via', 'via_asistente' ];
 
 function pm_url_viaje( string $i ): string {
 	return pm_url( PM_SEGMENTOS[ $i ]['viaje'], $i );
@@ -71,7 +71,7 @@ function pm_consulta_ocultos( string $tipo, array $extra = [] ): string {
 		$html .= '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">';
 	}
 	// Honeypot: people never see it, bots fill it.
-	$html .= '<div class="pm-trampa" aria-hidden="true"><label>Web <input type="text" name="pm_web" tabindex="-1" autocomplete="off"></label></div>';
+	$html .= '<div class="pm-trampa" aria-hidden="true"><label>' . esc_html( pm_t( 'viaje.trampa' ) ) . ' <input type="text" name="pm_web" tabindex="-1" autocomplete="off"></label></div>';
 	return $html;
 }
 
@@ -205,13 +205,16 @@ function pm_recibir_consulta(): void {
 	$referente = pm_consulta_host( sanitize_text_field( wp_unslash( $_POST['pm_referente'] ?? '' ) ) );
 	$campana   = mb_substr( sanitize_text_field( wp_unslash( $_POST['pm_campana'] ?? '' ) ), 0, 60 );
 
+	// An AI assistant built the link (?via=asistente, a hidden field): only a flag. The person still typed their own name and contact and pressed send.
+	$asistente = 'viaje' === $tipo && 'asistente' === sanitize_key( wp_unslash( $_POST['pm_via'] ?? '' ) ) ? '1' : '';
+
 	$lugar  = $destino ?: $datos['localidad'];
 	$titulo = ( 'prestador' === $tipo ? 'Prestador: ' : 'Viaje: ' ) . $datos['nombre'] . ( $lugar ? " — {$lugar}" : '' );
 	$id     = wp_insert_post( [
 		'post_type'   => 'pm_consulta',
 		'post_status' => 'private',
 		'post_title'  => $titulo,
-		'meta_input'  => array_filter( $datos + [ 'entrada' => $entrada, 'referente' => $referente, 'campana' => $campana, 'canal' => pm_consulta_canal( $referente, $campana ) ] ) + [
+		'meta_input'  => array_filter( $datos + [ 'entrada' => $entrada, 'referente' => $referente, 'campana' => $campana, 'canal' => pm_consulta_canal( $referente, $campana ), 'via_asistente' => $asistente ] ) + [
 			'tipo'      => $tipo,
 			'destino'   => $destino,
 			'prestador' => $prestador,
@@ -379,6 +382,9 @@ function pm_consulta_datos( int $id ): array {
 		if ( '' !== $v ) {
 			$out[ $etiqueta ] = $v;
 		}
+		if ( 'canal' === $k && '1' === (string) get_post_meta( $id, 'via_asistente', true ) ) {
+			$out['Vía asistente'] = 'Sí: el pedido lo armó un asistente de IA; la persona escribió su nombre y su contacto y lo envió';
+		}
 	}
 	$out['Fecha']  = get_the_date( 'd/m/Y H:i', $id );
 	return $out;
@@ -468,7 +474,7 @@ add_action( 'manage_pm_consulta_posts_custom_column', function ( $col, $id ) {
 	} elseif ( 'pm_cuando' === $col ) {
 		echo esc_html( trim( get_post_meta( $id, 'cuando', true ) . ' · ' . get_post_meta( $id, 'personas', true ), ' ·' ) );
 	} elseif ( 'pm_canal' === $col ) {
-		echo esc_html( (string) get_post_meta( $id, 'canal', true ) ?: '—' );
+		echo esc_html( ( (string) get_post_meta( $id, 'canal', true ) ?: '—' ) . ( '1' === (string) get_post_meta( $id, 'via_asistente', true ) ? ' · vía asistente' : '' ) );
 	} elseif ( 'pm_correos' === $col ) {
 		echo esc_html( pm_correos_resumen( (int) $id ) );
 	} elseif ( 'pm_estado' === $col ) {

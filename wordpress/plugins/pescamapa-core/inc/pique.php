@@ -50,7 +50,7 @@ function pm_pique_envio_url(): string {
 /** Hidden fields of the report form (the JS adds the cell). */
 function pm_pique_ocultos(): string {
 	return '<input type="hidden" name="action" value="pm_pique"><input type="hidden" name="pm_t" value="' . esc_attr( (string) time() ) . '">'
-		. '<div class="pm-trampa" aria-hidden="true"><label>Web <input type="text" name="pm_web" tabindex="-1" autocomplete="off"></label></div>';
+		. '<div class="pm-trampa" aria-hidden="true"><label>' . esc_html( pm_t( 'viaje.trampa' ) ) . ' <input type="text" name="pm_web" tabindex="-1" autocomplete="off"></label></div>';
 }
 
 /**
