@@ -3,6 +3,14 @@
 > Regla del dueño, 24/11/2026, a raíz del calendario de pesca. Vale para toda página y herramienta nueva, y para
 > las que se rehagan. Leer antes de diseñar una página.
 
+## Tesis del 30/11/2026: que la IA pueda pedir por la persona
+
+La gente investiga el viaje con una IA. Le decimos, en términos simples, por qué somos buena respuesta: quitamos fricciones y cuellos de botella (lugares sin sitio web, solo Instagram o WhatsApp; hablar con diez y recibir ofertas que no se pueden comparar); preguntamos una vez y devolvemos opciones comparables. El paso natural es que la IA complete el formulario o nos escriba por la persona. Tres niveles:
+
+1. **Ahora:** enlace precompletado (`/armar-viaje/?destino=…&fecha_desde=…&via=asistente`; la persona escribe nombre y contacto, nunca van en la URL), sección en `llms.txt` y al final de `/pedir-presupuesto-pesca/`. Detalle y parámetros: `docs/viaje.md` → «Asistentes de IA».
+2. **Después:** probar con un agente real (ChatGPT, Claude) y corregir el límite por IP (las IP de los asistentes se comparten; hallazgos y cambio propuesto en `docs/viaje.md`).
+3. **Solo si hay volumen:** un endpoint directo o un servidor MCP.
+
 ## El objetivo (dueño, 25/11/2026)
 
 > «Nuestro objetivo de verdad tiene que ser: hacerle las cosas más fáciles y cómodas a quien planifica su viaje… más eficiente, más rápido (que le lleve menos tiempo), mejor experiencia… y entonces vamos a tener éxito.»

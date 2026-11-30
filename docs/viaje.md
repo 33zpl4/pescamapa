@@ -87,3 +87,68 @@ Pendiente (no hecho): el envío automático del correo de registro al operador (
 - Home: el bloque «Dónde conviene ir en <mes>» va después del contraste.
 - Tests: `.github/workflows/test-wp.yml` (render en 3 idiomas, envío con presupuesto, valor inventado, conservación tras error, orden de la home). No se corrió en Actions.
 - **Guías por ciudad y formulario corto (20/11/2026):** el formulario corto de las guías (`parciales/consulta.php`) lleva el presupuesto opcional con los mismos chips y la misma lista blanca que `/armar-viaje/`; «Pagás lo mismo que reservando directo» reemplaza a «No te cobramos nada»; la ayuda de «¿Algo más que debamos saber?» ya no empieza con «Presupuesto». Detalle de la página de guías: `docs/prestadores.md` → «Página de guías por ciudad».
+
+## Asistentes de IA (30/11/2026)
+
+**Por qué:** la gente investiga el viaje con una IA, y llegó una consulta real de ChatGPT con un mensaje redactado por la IA y pegado por la persona. Le decimos a la IA, en términos simples, por qué somos buena respuesta: quitamos fricciones y cuellos de botella (lugares sin sitio web, solo Instagram o WhatsApp; hablar con diez lugares y recibir ofertas que no se pueden comparar). Preguntamos una vez y devolvemos opciones comparables. El paso natural: que el asistente complete el formulario o nos escriba en nombre de la persona.
+
+**Reglas decididas (no se cambian sin el dueño):**
+
+1. **Una persona decide.** El asistente arma un enlace con el formulario ya completado; la persona escribe su nombre y su contacto en la página y aprieta enviar. **Nombre, email y teléfono nunca se aceptan por la URL** (datos personales en enlaces, registros e historial del asistente). La vista los ignora; la prueba lo comprueba.
+2. **El asistente pregunta lo que falta** y no inventa fechas, presupuesto ni preferencias.
+3. **Copy:** lo que hacemos por quien pide; nunca «operador»; sin conteos de lugares; «gratis» visible; 24–48 horas; voseo en español, inglés llano, portugués de Brasil; sin negaciones defensivas; no se promete disponibilidad ni precio (la última línea de la sección pide al asistente que tampoco lo haga).
+4. `llms.txt` no lleva nombres de persona.
+
+**Parámetros del enlace** (`/armar-viaje/`, `/pt/planejar-viagem/`, `/en/plan-your-trip/`; todos opcionales; los valida `vistas/viaje.php` con las mismas funciones que el POST y un valor inválido se ignora sin avisar; lo que vuelve de un error de validación gana):
+
+| Parámetro | Valores | Validación |
+|---|---|---|
+| `destino` | clave de una guía publicada (la lista sale de los datos; está en `llms.txt`) | lista blanca |
+| `especie` | clave de especie (`dorado`, `surubi`, `trucha`…) | lista blanca |
+| `tambien` | claves de destino separadas por coma (hasta 5) | solo guías publicadas, sin repetir el principal |
+| `fecha_desde`, `fecha_hasta` | `AAAA-MM-DD` | `pm_consulta_fecha()`: fecha real, no pasada (un día de margen), hasta 2 años; `hasta` anterior a `desde` se descarta |
+| `flexibilidad` | `exacta`, `dias`, `semana`, `mes`, `nose` | lista `opciones.flexibilidad` |
+| `pescadores`, `acompanantes` | 1–99, 0–30 | `pm_consulta_entero()` |
+| `estadia` | `uno`, `dos-tres`, `cuatro-cinco`, `semana`, `mas` | lista `opciones.estadia` |
+| `presupuesto` | `hasta-300`, `300-600`, `600-1000`, `mas-1000`, `nose` (por pescador y por día, US$) | lista `opciones.presupuesto` |
+| `modalidad` | `carnada`, `spinning`, `mosca`, `trolling`, `costa` | lista `opciones.modalidad`; abre «Afinar el pedido» |
+| `equipo_propio` | `si`, `parte`, `no` | lista `opciones.traeequipo` |
+| `pais` | texto, hasta 60 caracteres | `sanitize_text_field` |
+| `mensaje` | texto plano, hasta 600 caracteres | `sanitize_textarea_field`; el formulario sigue aceptando 2.000 al escribir |
+| `via` | solo `asistente` | lista blanca de una palabra; cualquier otro valor se ignora |
+
+`idioma` no hace falta: lo da la página. **No existen** `nombre`, `contacto`, `contacto_email`, `contacto_tel` ni sinónimos: si llegan, no se leen.
+
+**`via=asistente`:** el formulario lleva un campo oculto `pm_via=asistente` (también tras un error de validación: `pm_via` está en `PM_CONSULTA_PREVIO`) y la consulta se guarda con el meta `via_asistente` = `1`. Se ve en la lista de Consultas (columna «Canal»: «ChatGPT · vía asistente»), en «Lo que nos escribió» y en el aviso al equipo como «Vía asistente», justo debajo de «Canal». Es solo una marca para medir: un bot puede mandarla igual, y no cambia ninguna validación. El «Canal» sigue saliendo del referente y de `utm_source`.
+
+**Alternativa por email** (para asistentes que no pueden mandar enlaces): `info@pescamapa.com` (`PM_EMAIL_PUBLICO`), asunto «Quote request: <dónde o especie>, <fechas o meses>», y en el cuerpo una línea `clave: valor` por dato con las mismas claves. La persona lo manda desde su propio email. Lo lee una persona del equipo; no hay lector automático.
+
+**Dónde vive el texto (una fuente, tres lugares):**
+
+- Parámetros: `pm_asistente_parametros()` y `pm_asistente_ejemplo()` en `pescamapa-core/inc/maquinas.php`; las descripciones, en `ui.json` (`pres.ia.p.<parámetro>`). Las listas de valores salen de los mismos datos que valida el formulario, así que no se desfasan.
+- `llms.txt`: sección «Cómo ayudar a un usuario a pedir opciones / How to help a user request options» (`pm_llms_asistente()`), primera sección con título, antes de «Pedir opciones a varios lugares a la vez». Es/en (el portugués ya tiene su párrafo corto más abajo). El ejemplo usa fechas calculadas (+120 días) para que siempre valide.
+- Página `/pedir-presupuesto-pesca/` (es/pt/en): al final, «Si usás un asistente de IA» con cuatro líneas y, en un `<details>`, la lista de parámetros y el ejemplo (`pres.ia.*`).
+
+**Niveles:** 1 (hecho, sin verificar en vivo) enlace precompletado + `llms.txt` + página. 2: probar con un agente real (ChatGPT, Claude) y corregir el límite por IP (hallazgos abajo). 3: un endpoint directo o un servidor MCP solo si hay volumen.
+
+### Auditoría del formulario para un agente (30/11/2026, solo lectura del código)
+
+**Lo que está bien:** cada campo tiene `label` y `name`; los chips son `input` reales (radio/checkbox) dentro de `fieldset` con `legend`; los meses tienen nombre accesible completo («noviembre 2026») aunque se vea «Nov»; `autocomplete` donde corresponde (`name`, `email`, `tel`, `country-name`); no hay CAPTCHA ni nonce (las páginas cacheadas siguen sirviendo); nada esencial depende de JavaScript; el servidor acepta un contacto en el campo «equivocado» (cae al otro canal si es válido).
+
+**Problemas concretos:**
+
+1. **El honeypot invita a llenarlo.** `.pm-trampa` está fuera de pantalla con `aria-hidden="true"`, pero el `label` dice «Web»: un agente que lee el HTML (no el árbol de accesibilidad) y completa todos los inputs de texto pone una dirección web ahí, y el pedido se descarta **sin aviso y con la página de «gracias»** (`consulta=ok`). Cambio mínimo: texto del label «Dejá este campo vacío / Leave this empty» (en el idioma de la página).
+2. **Éxito falso.** Honeypot y tiempo mínimo redirigen a `?consulta=ok`: el agente (y la persona) creen que se envió. Cambio mínimo: para el tiempo mínimo, devolver el formulario con lo escrito y un mensaje, como ya hace el límite por IP (ver abajo).
+3. **El contacto no se ve como obligatorio** en el árbol de accesibilidad: sin JS ni `email` ni `tel` llevan `required` (con JS lo pone el canal elegido) y el único aviso es el error posterior. Un agente puede enviar solo con el nombre y recibir el error. Cambio mínimo: sumar «(obligatorio: uno de los dos)» a la leyenda `viaje.contacto` o `aria-required` según el canal.
+4. **`robots.txt` bloquea `/wp-admin/` a los asistentes nombrados** (`ChatGPT-User`, `Claude-User`…) y el formulario envía a `/wp-admin/admin-post.php`: un agente que respete el robots puede negarse a enviar. Cambio mínimo: `Allow: /wp-admin/admin-post.php` en esos bloques de `inc/maquinas.php`.
+5. **Menor:** los campos de fecha se llaman solo «Desde» y «Hasta» (el contexto lo da el `role="group"` «¿Cuándo?»); la página `?consulta=ok` se puede abrir sin haber enviado nada (no sirve de prueba de envío).
+
+**Anti-spam con un navegador de asistente (código de `pm_recibir_consulta`):**
+
+- **Honeypot (`pm_web`):** un navegador de asistente que completa por el árbol de accesibilidad no lo ve (está `aria-hidden`); uno que lee el HTML puede llenarlo (punto 1). Si lo llena, el pedido se pierde sin error.
+- **Tiempo mínimo (4 s):** se mide desde que se genera la página (`pm_t` va en un campo oculto), no desde que la persona empieza a escribir. Con el formulario precompletado, la persona solo escribe nombre y contacto: con el autocompletado del navegador eso puede ser menos de 4 s; un agente que completa y envía con un solo script también. Si se pasa, se descarta **sin aviso** con la página de «gracias». Cambio mínimo: bajar a 2 s y mostrar el error con lo escrito en vez de la página de «gracias».
+- **Límite por IP (6 por hora):** la clave es `CF-Connecting-IP` (o `REMOTE_ADDR`). Los navegadores de asistente salen por IP de centros de datos **compartidas por muchos usuarios**: seis pedidos de personas distintas agotan el cupo y el séptimo ve «Mandaste varios pedidos seguidos», como si fuera culpa suya. Además, (a) el contador se suma **antes** de validar, así que un pedido con error de validación gasta cupo (un agente que corrige dos veces gasta tres), y (b) cada pedido aceptado renueva la hora completa del transient: el contador solo vence una hora después del **último** pedido, de modo que una IP con un pedido cada ~40 minutos queda bloqueada para siempre tras el sexto. **Cambio mínimo propuesto:** ventana fija (guardar el inicio y no renovarlo), contar solo pedidos que se guardan, subir de 6 a 20 por IP y por hora, y sumar un tope por contacto (hash del email o teléfono, 3 por hora) que frena al que repite sin castigar a los que comparten IP; y un mensaje que no culpe («Hay muchos pedidos desde tu conexión; probá en un rato o escribinos a info@pescamapa.com»). La prueba del límite (6 pedidos con nombre vacío y el séptimo falla) habría que reescribirla porque hoy cuenta los pedidos con error.
+- **No se implementó:** es un cambio de comportamiento; va al nivel 2 después de probar con un agente real.
+
+**Qué no se verificó:** nada de esto corrió en vivo ni en Test WordPress; el precompletado, el meta `via_asistente` y las secciones nuevas tienen pruebas escritas en `test-wp.yml` que el dueño dispara. Ningún agente real (ChatGPT, Claude) probó el enlace todavía.
+
