@@ -529,7 +529,7 @@ if ( $aplicar ) {
 			&& false !== strpos( $cont, 'pm-faq' ) && count( pm_faqs_contenido( $cont ) ) === count( $n['faq'] )
 			&& ! preg_match( '/\{(n|g|p):|\{viaje\}/', $cont )
 			&& get_field( 'seo_title', $id ) === $n['seo_title'] && get_field( 'seo_description', $id ) === $n['seo_description'] && get_field( 'bajada', $id ) === $n['bajada']
-			&& ( 'es' !== $i || ( get_field( 'nota_tipo', $id ) === $nota_tipo && get_field( 'nota_fecha', $id ) === $hoy ) );
+			&& ( 'es' !== $i || ( (string) get_post_meta( $id, 'nota_tipo', true ) === $nota_tipo && (string) get_post_meta( $id, 'nota_fecha', true ) === $hoy ) );
 		WP_CLI::log( ( $ok ? 'VERIFIED' : 'FALLÓ' ) . ": $clave ($i) #$id contenido, campos y FAQ (" . count( pm_faqs_contenido( $cont ) ) . ') ' . get_permalink( $id ) );
 		$ok || WP_CLI::error( "$clave ($i): la lectura de vuelta no coincide." );
 		$resp = wp_remote_get( add_query_arg( 'pm_v', time(), get_permalink( $id ) ), [ 'timeout' => 25 ] );
