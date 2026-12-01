@@ -151,6 +151,8 @@ Afecta la marca y está completamente bajo nuestro control; vale para todo mensa
 4. **Con un prestador que dice que no tiene lugar:** se agradece, se deja la puerta abierta y se pide un colega de confianza. No se pide comisión ni listarlo en esa respuesta; eso viene después, si la conversación sigue.
 5. **No se comparte lo que un prestador dijo en confianza** con el pescador (por ejemplo, que otro grupo le consultó lo mismo).
 
+Registro de los primeros casos (tres pedidos, guías consultados, comisiones): `docs/ushuaia-y-rio-grande-pedidos-2026-12-01.md`.
+
 ## Posicionamiento (13/11/2026)
 
 Mensaje para el pescador: **"Decinos qué querés pescar. Nosotros encontramos dónde."** Les preguntamos a los operadores que encajan con su viaje y en 48 horas le respondemos con las opciones comparadas (quién tiene lugar, a qué precio, qué incluye). Detalle, reglas de copy y consentimiento: `docs/viaje.md` → "Posicionamiento (13/11/2026)".
