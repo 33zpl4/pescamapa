@@ -92,3 +92,9 @@ un registro privado (por ejemplo, un documento de Drive o las notas internas de 
 - **Motorhome:** Río Grande tiene cuatro zonas municipales para pernoctar sin servicios (Parque de los 100 Años, Costanera, YPF Elcano, YPF Circunvalación); Tolhuin tiene un Parque Motorhome municipal con estacionamiento sin cargo, baños, electricidad y descarga (dos fuentes). El Camping Club Náutico de Río Grande dice aceptar motorhome (una sola fuente, verificar). El listado municipal de campings de Tolhuin no indica quién acepta motorhome. Junto a los ríos Grande y Menéndez no hay nada confirmado.
 - **SAPTDF:** registro por correo con DNI frente y dorso, permiso vigente, domicilio y teléfono; reserva con hasta 48 h de antelación; 4x4, sin mascotas ni fuego. Presentado como sistema para residentes (ver aviso en el punto 4).
 - Un tramo del río Claro: a pie, reserva obligatoria, 10 cañas por día.
+
+## 8. Pedido C (Río Grande, Brasil): lo que contestó el pescador (1/12/2026)
+- Fechas: llega a Río Grande el 2 o 3 de enero de 2027, de camino a Ushuaia, en motorhome; 2 o 3 días de pesca, sin decidir.
+- **Confirmó por su investigación que el SAPTDF es solo para residentes**, igual que el sitio del sistema. Para un turista extranjero no hay acceso por cuenta propia por esa vía; queda la salida con guía o algún tramo sin reserva (sin confirmar).
+- Error propio: el primer mensaje (enviado) decía que para pescar por cuenta propia había que registrarse en el SAPTDF y tenía «um único isca»; se corrigió en el siguiente mensaje. Regla: no afirmar el acceso independiente de un destino sin haber confirmado quién puede usarlo.
+- Pendiente: corregir la guía de Río Grande del sitio (quién puede usar el SAPTDF) cuando haya una fuente más; preguntar a las tiendas de Río Grande qué tramos puede pescar un turista sin reserva.
