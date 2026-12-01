@@ -69,10 +69,10 @@ Lo que dijeron, sin tarifas ni nombres de personas:
 Salen de nuestra guía de Río Grande y de la tabla de licencias (leída el 4/11/2026); no hay guías de día documentados en Río Grande, solo lodges de
 semana, y tampoco lugares para motorhome.
 - Spinning (cuchara) permitido, un solo señuelo artificial; devolución obligatoria; sin carnada, trolling con motor, plomada ni garfio.
-- Por cuenta propia: registro y **reserva previa en el SAPTDF** para los accesos habilitados; no avisar con 24 horas puede suspender.
+- Por cuenta propia: registro y **reserva previa en el SAPTDF** para los accesos habilitados; no avisar con 24 horas puede suspender. **Ojo (1/12): el sitio del SAPTDF lo presenta como acceso para residentes de Tierra del Fuego y pide DNI y permiso de pesca; no está verificado que un extranjero pueda registrarse. No se le promete a un pescador de afuera.**
 - Licencia provincial (siped.ar); el brasileño es «extranjero de país limítrofe». **Falta la fila ordinaria para limítrofes** en
   `licencias.json`: confirmar el valor antes de dárselo a un pescador de Brasil.
-- Río Grande y afluentes: se pesca hasta el 18/4/2027.
+- Río Grande y afluentes: nuestra guía dice hasta el 18/4/2027 (Res. S.A. 259/2026); **una búsqueda del 1/12 dice 13/4/2027: releer la resolución y corregir donde corresponda antes de repetir una fecha.**
 
 ## 5. Pendientes
 - Precio del guía de la plataforma (día completo, SW4 y Transit), fechas del 15 al 20 y 27 al 29/12, ambientes (río o lago) y qué incluye.
@@ -85,3 +85,10 @@ semana, y tampoco lugares para motorhome.
 ## 6. Qué no se guarda acá
 Nombres de clientes, teléfonos, correos, tarifas por guía y qué guía contestó qué comisión. Quedan en las conversaciones. Si el dueño quiere
 un registro privado (por ejemplo, un documento de Drive o las notas internas de cada ficha, como se hizo con La Zona Lodge), se arma aparte.
+
+## 7. Búsqueda de Río Grande y Tolhuin (1/12/2026, tres agentes)
+- **Guía de día:** solo Tierra del Fuego Fly Fishing (Tolhuin), con salidas de medio día o más, mosca y spinning, de costa, vadeo o embarcado; no publica tarifa, inclusiones ni disponibilidad. Los lodges del río Grande y el Menéndez publican solo programas de semana.
+- **Tiendas de licencia** (listado de Turismo de Río Grande): Angler's Aventuras Fly Shop, El Róbalo y la Asociación Riograndense de Pesca con Mosca. Los teléfonos difieren entre fuentes: usar los del listado municipal. Angler's publica una página de guías: candidato para preguntar por guías de día y por el valor de la licencia para limítrofes.
+- **Motorhome:** Río Grande tiene cuatro zonas municipales para pernoctar sin servicios (Parque de los 100 Años, Costanera, YPF Elcano, YPF Circunvalación); Tolhuin tiene un Parque Motorhome municipal con estacionamiento sin cargo, baños, electricidad y descarga (dos fuentes). El Camping Club Náutico de Río Grande dice aceptar motorhome (una sola fuente, verificar). El listado municipal de campings de Tolhuin no indica quién acepta motorhome. Junto a los ríos Grande y Menéndez no hay nada confirmado.
+- **SAPTDF:** registro por correo con DNI frente y dorso, permiso vigente, domicilio y teléfono; reserva con hasta 48 h de antelación; 4x4, sin mascotas ni fuego. Presentado como sistema para residentes (ver aviso en el punto 4).
+- Un tramo del río Claro: a pie, reserva obligatoria, 10 cañas por día.
