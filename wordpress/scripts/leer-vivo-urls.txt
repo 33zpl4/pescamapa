@@ -1,7 +1,5 @@
-https://pescamapa.com/en/patagonia/neuquen/fishing-in-junin-de-los-andes/
-https://pescamapa.com/patagonia/neuquen/pesca-en-junin-de-los-andes/
-https://pescamapa.com/pt/patagonia/neuquen/pesca-em-junin-de-los-andes/
-https://pescamapa.com/en/patagonia/neuquen/fishing-san-martin-junin-de-los-andes/
-https://pescamapa.com/patagonia/neuquen/pesca-san-martin-junin-de-los-andes/
-https://pescamapa.com/pagina-ejemplo/
-https://pescamapa.com/hola-mundo/
+https://pescamapa.com/altura-del-rio/la-plata/ | Altura del Río de la Plata hoy en La Plata ; Punto de referencia del Río de la Plata
+https://pescamapa.com/altura-del-rio/buenos-aires/ | Altura del Río de la Plata hoy en Buenos Aires
+https://pescamapa.com/altura-del-rio/olivos/ | Altura del Río de la Plata hoy en Olivos ; Punto de referencia del Río de la Plata
+https://pescamapa.com/altura-del-rio/tigre/ | Altura del río en Tigre hoy
+https://pescamapa.com/en/river-levels/la-plata/ | Río de la Plata level today in La Plata
