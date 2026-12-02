@@ -150,6 +150,7 @@ Afecta la marca y está completamente bajo nuestro control; vale para todo mensa
 3. **El presupuesto no se corrige como regaño.** El rango del formulario es una opción fija que el pescador elige (no es un precio informado por nosotros) y su ayuda dice que cuenta alojamiento, comidas y guía, sin vuelos. No se le pregunta lo que el formulario ya define ni se le dice «suele costar más». Se le dice qué hacemos para cuidarlo («buscamos opciones para compartir guía») y se pregunta solo lo que no sabemos (si ya tiene alojamiento y vuelos).
 4. **Con un prestador que dice que no tiene lugar:** se agradece, se deja la puerta abierta y se pide un colega de confianza. No se pide comisión ni listarlo en esa respuesta; eso viene después, si la conversación sigue.
 5. **No se comparte lo que un prestador dijo en confianza** con el pescador (por ejemplo, que otro grupo le consultó lo mismo).
+6. **Traspaso: se pregunta poco.** Al operador solo lo que afecta el acuerdo (comisión por escrito, quizá la seña) y lo que el cliente necesita para decidir (precio, fecha, qué incluye). Seña, cancelación y licencia los habla el cliente con el guía. No se le pregunta lo que ya sabemos de la fuente oficial (por ejemplo, qué ríos están abiertos).
 
 Registro de los primeros casos (tres pedidos, guías consultados, comisiones): `docs/ushuaia-y-rio-grande-pedidos-2026-12-01.md`.
 
