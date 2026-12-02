@@ -141,6 +141,18 @@ Resumen de lo decidido con el dueño para que ninguna sesión lo vuelva a discut
 9. **Agencia: resuelto (dueño, 1/11/2026).** Si vender un paquete exige figura de agencia, se opera a través de Bitácora, la agencia registrada de Cheyenne. Sigue abierta la consulta sobre Ley 25.326 y uso de nombres comerciales en fichas de nivel 1. **Decisión del dueño (19/11/2026) sobre paquetes y el modelo:** se dice en positivo qué hacemos («te ayudamos a comparar los lugares y guías que encajan con tu viaje, armamos la propuesta junto con ellos y reservás directo con el que elijas»), sin la negación «no vendemos el viaje» fuera de `legal.json` y la FAQ. Las páginas de paquetes hablan de salidas armadas junto con lugares y guías de la zona y reserva directa. El punto de arriba sobre vender paquetes nuestros (fase 2, vía Bitácora) queda **en pausa, no es el modelo vigente**. Sin «operador», sin porcentajes, sin «el mejor precio», sin «todas las opciones».
 10. **Dossier por lodge** (`docs/investigacion/lodges-lote1-dossiers-2026-10-30.md`): 10 campos (nombre y dominio, acceso, aguas y tipo de acceso, especies, temporada, capacidad, tarifa publicada con temporada, qué incluye, qué no, canal de contacto). Lo no confirmado en el dominio del lodge: `NO CONFIRMADO`. Una tarifa sin temporada explícita no se usa. Acceso privado no es exclusividad: la exclusividad exige una prueba específica.
 
+## Cómo hablamos de lo que hacemos, con pescadores y con prestadores (dueño, 30/11/2026)
+
+Afecta la marca y está completamente bajo nuestro control; vale para todo mensaje (WhatsApp, correo, respuesta a un pedido). La corrección se hizo dos veces, por eso es regla.
+
+1. **Se describe la acción, nunca el método de búsqueda.** Decir «consultamos a guías y operadores de la zona», «seguimos consultando»; nunca «buscamos en internet», «consultamos a los guías que publican su trabajo», «encontramos tu contacto en un directorio» ni «seguimos buscando» si suena a búsqueda manual. Que en un destino la oferta sea escasa no cambia el texto: no se dice nada que vaya contra nuestro interés.
+2. **No se inventa lo que no tenemos.** No se promete una red, un directorio ni acuerdos que no existen. Si el pescador pregunta cómo los conocemos, la respuesta verdadera es «los conocemos por nuestra guía de la región».
+3. **El presupuesto no se corrige como regaño.** El rango del formulario es una opción fija que el pescador elige (no es un precio informado por nosotros) y su ayuda dice que cuenta alojamiento, comidas y guía, sin vuelos. No se le pregunta lo que el formulario ya define ni se le dice «suele costar más». Se le dice qué hacemos para cuidarlo («buscamos opciones para compartir guía») y se pregunta solo lo que no sabemos (si ya tiene alojamiento y vuelos).
+4. **Con un prestador que dice que no tiene lugar:** se agradece, se deja la puerta abierta y se pide un colega de confianza. No se pide comisión ni listarlo en esa respuesta; eso viene después, si la conversación sigue.
+5. **No se comparte lo que un prestador dijo en confianza** con el pescador (por ejemplo, que otro grupo le consultó lo mismo).
+
+Registro de los primeros casos (tres pedidos, guías consultados, comisiones): `docs/ushuaia-y-rio-grande-pedidos-2026-12-01.md`.
+
 ## Posicionamiento (13/11/2026)
 
 Mensaje para el pescador: **"Decinos qué querés pescar. Nosotros encontramos dónde."** Les preguntamos a los operadores que encajan con su viaje y en 48 horas le respondemos con las opciones comparadas (quién tiene lugar, a qué precio, qué incluye). Detalle, reglas de copy y consentimiento: `docs/viaje.md` → "Posicionamiento (13/11/2026)".

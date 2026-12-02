@@ -332,13 +332,14 @@ function pm_seo(): array {
 		$x  = pm_rio_destino( $k );
 		$r  = $x['rio'] ?? null;
 		$a  = [ 'lugar' => pm_rio_nombre( $k ), 'curso' => $r['curso'] ?? '' ];
-		$s['title']       = pm_t( 'rio.p.title', $a );
-		$s['description'] = $r ? pm_recortar_meta( pm_t( pm_rio_mareal( $k ) ? 'rio.p.description.mareal' : 'rio.p.description', $a + [ 'altura' => pm_rio_num( $r['altura'] ), 'fecha' => pm_fecha( $r['fecha'] ), 'tend' => mb_strtolower( pm_rio_tendencia_texto( $r ) ) ] ) ) : pm_t( 'rio.description' );
+		$plata            = pm_rio_plata( $k ); // Río de la Plata points lead with the searched phrase
+		$s['title']       = pm_t( $plata ? 'rio.p.title.plata' : 'rio.p.title', $a );
+		$s['description'] = $r ? pm_recortar_meta( pm_t( $plata ? 'rio.p.description.plata' : ( pm_rio_mareal( $k ) ? 'rio.p.description.mareal' : 'rio.p.description' ), $a + [ 'altura' => pm_rio_num( $r['altura'] ), 'fecha' => pm_fecha( $r['fecha'] ), 'tend' => mb_strtolower( pm_rio_tendencia_texto( $r ) ) ] ) ) : pm_t( 'rio.description' );
 		$s['alternas']    = pm_alternas_fijas( fn( $i ) => pm_url_rio_punto( $k, $i ) );
 		$s['jsonld'][]    = array_filter( [
 			'@context'     => 'https://schema.org',
 			'@type'        => 'WebPage',
-			'name'         => pm_t( 'rio.p.h1', $a ),
+			'name'         => pm_t( $plata ? 'rio.p.h1.plata' : 'rio.p.h1', $a ),
 			'description'  => $s['description'],
 			'url'          => pm_url_rio_punto( $k, pm_lang() ),
 			'inLanguage'   => pm_meta_idioma()['html'],
