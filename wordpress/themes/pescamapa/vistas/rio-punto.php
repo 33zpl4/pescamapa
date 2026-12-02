@@ -19,11 +19,15 @@ get_header(); ?>
 	<header class="top">
 		<div class="shell">
 			<div class="eyebrow"><?php echo esc_html( $curso ); ?></div>
-			<h1><?php echo esc_html( pm_t( 'rio.p.h1', [ 'lugar' => $lugar ] ) ); ?></h1>
+			<h1><?php echo esc_html( pm_t( pm_rio_plata( $clave ) ? 'rio.p.h1.plata' : 'rio.p.h1', [ 'lugar' => $lugar ] ) ); ?></h1>
 			<?php if ( $r ) : ?>
 				<p class="bajada"><?php echo esc_html( pm_t( $mareal ? 'rio.p.respuesta.mareal' : 'rio.p.respuesta', [ 'lugar' => $lugar, 'curso' => $curso, 'altura' => pm_rio_num( $r['altura'] ), 'fecha' => pm_fecha( $r['fecha'] ), 'tend' => pm_rio_tendencia_texto( $r ) ] ) ); ?><?php if ( $estado ) : ?> <?php echo esc_html( pm_t( 'rio.p.nivel', [ 'alerta' => pm_rio_num( $r['alerta'] ), 'evac' => pm_rio_num( $r['evacuacion'] ?? 0 ) ] ) ); ?><?php endif; ?></p>
 			<?php endif; ?>
 			<p class="confianza"><a href="<?php echo esc_url( pm_url_rio( $idioma ) ); ?>"><?php pm_e( 'rio.p.todos' ); ?></a></p>
+			<?php // Same river, one reference page: the other Río de la Plata points point to Buenos Aires so the titles do not compete. ?>
+			<?php if ( pm_rio_plata( $clave ) && 'buenos-aires' !== $clave && ! empty( pm_rio_datos()['destinos']['buenos-aires']['rio'] ) ) : ?>
+				<p class="confianza"><?php pm_e( 'rio.p.referencia' ); ?> <a href="<?php echo esc_url( pm_url_rio_punto( 'buenos-aires', $idioma ) ); ?>"><?php echo esc_html( pm_rio_nombre( 'buenos-aires' ) ); ?></a></p>
+			<?php endif; ?>
 			<?php // The visit comes for the gauge reading; the way on is in view, not under the table. With a guide: the guide and a quote for that place. Without one (Buenos Aires points): the species pages and a general quote. ?>
 			<p class="rio-siguiente">
 				<?php if ( $guia ) : ?><a class="button primary" href="<?php echo esc_url( get_permalink( $guia ) ); ?>"><?php echo esc_html( pm_t( 'rio.p.guia', [ 'lugar' => $lugar ] ) ); ?></a><?php endif; ?>

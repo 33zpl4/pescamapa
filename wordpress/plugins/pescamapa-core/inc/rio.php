@@ -105,6 +105,11 @@ function pm_rio_mareal( string $clave ): bool {
 	return ! empty( pm_rio_config()[ $clave ]['mareal'] );
 }
 
+/** True for the points on the Río de la Plata: people search them as "altura del Río de la Plata", so title, H1 and description lead with that phrase. */
+function pm_rio_plata( string $clave ): bool {
+	return 'Río de la Plata' === ( pm_rio_config()[ $clave ]['rio'] ?? '' );
+}
+
 /** The sentence about the trend ("Sube 0,24 m en 3 días"), '' when unknown. */
 function pm_rio_tendencia_texto( array $r ): string {
 	return empty( $r['tendencia'] ) ? '' : pm_t( 'rio.' . $r['tendencia'], [ 'delta' => pm_rio_num( abs( (float) ( $r['delta_3d'] ?? 0 ) ) ) ] );
