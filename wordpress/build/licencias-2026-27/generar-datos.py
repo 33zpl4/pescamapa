@@ -27,6 +27,7 @@ S = {
     "er": ("Gobierno de Entre Ríos: trámite 708, «Costos Permisos y Licencias Oct2026» (trámite actualizado el 2/10/2026)", "https://portal.entrerios.gov.ar/pf/tramite/708/obtener-licencia-y-permiso-de-caza-o-pesca-deportiva", 1, "2026-11-18"),
     "ba": ("Ministerio de Desarrollo Agrario de Buenos Aires: obtenga su licencia de pesca deportiva", "https://www.gba.gob.ar/desarrollo_agrario/pesca/articulos/obtenga_su_licencia_de_pesca_deportiva", 1, "2026-10-27"),
     "sf": ("Gobierno de Santa Fe: acuerdo de reconocimiento recíproco de licencias con Entre Ríos, Chaco y Corrientes", "https://www.santafe.gob.ar/noticias/noticia/287531/", 1, "2026-10-20"),
+    "sf_portal": ("Gobierno de Santa Fe: portal de trámites, Licencia de Pesca Deportiva (valores y requisitos)", "https://www.santafe.gob.ar/gestionesciudadanas/tramite/6a5a060a3f8f9163a3381f11", 1, "2026-12-04"),
 }
 
 PAT = ("Patagonia: permiso unificado", "Neuquén, Río Negro, Chubut y Parques Nacionales")
@@ -102,11 +103,22 @@ add(ER, "Permiso transitorio", "residente de otra provincia", "4 días", 5488.52
 add(ER, "Licencia anual", "residente de otra provincia", "anual", 24251.60, "ARS", "Valores de octubre de 2026", "er", "Cuadro leído el 22/10/2026 en la guía de La Paz; mismo importe que el permiso de 5 días para extranjeros, tal como figura")
 add(ER, "Licencia anual", "residente de Entre Ríos", "anual", 15444.44, "ARS", "Valores de octubre de 2026", "er", "Cuadro leído el 22/10/2026 en la guía de La Paz")
 
-# Buenos Aires and Santa Fe: no price in the pages read
+# Buenos Aires: no price in the page read
 add(BA, "Licencia de pesca deportiva", "menor de 14 años", "—", 0, "ARS", "", "ba", "Hay que tramitarla igual", "sin cargo")
 add(BA, "Licencia de pesca deportiva", "jubilado (con carné)", "sin vencimiento", 0, "ARS", "", "ba", "También quien tenga más de 65 años (varones) o 60 (mujeres) y acredite residencia en la provincia (Resolución 46/05)", "sin cargo")
 add(BA, "Licencia de pesca deportiva", "resto (residentes, no residentes, extranjeros)", "no leído", None, "", "", "ba", "El valor no figura en la página ni en el Decreto 3237/95", "no publicado en la fuente leída")
-add(SF, "Licencia de pesca deportiva", "—", "no leído", None, "", "", "sf", "Solo leímos el acuerdo de reconocimiento recíproco de licencias (Santa Fe, Entre Ríos, Chaco y Corrientes); sin valores ni categorías", "no publicado en la fuente leída")
+
+# Santa Fe (portal oficial de trámites, leído el 4/12/2026). Los valores se actualizan por módulo tributario: son los de esa fecha.
+# Reciprocidad (nota oficial 284983, leída el 4/12/2026): desde diciembre de 2025 con Entre Ríos, Chaco y Corrientes (en Corrientes, solo en aguas compartidas).
+V_SF = "Vence el 31/12 de cada año. Valores al 4/12/2026: se actualizan por módulo tributario"
+V_SF_T = "Permiso temporario de máximo 7 días de duración. Valores al 4/12/2026: se actualizan por módulo tributario"
+RECIP = "Reciprocidad con Entre Ríos, Chaco y Corrientes desde diciembre de 2025 (en Corrientes, solo en aguas compartidas; nota oficial 284983, leída el 4/12/2026)"
+add(SF, "Licencia de Pesca Deportiva Particular", "residente de Santa Fe", "anual", 13000, "ARS", V_SF, "sf_portal", RECIP)
+add(SF, "Licencia de Pesca Deportiva Club", "residente de Santa Fe asociado a un club", "anual", 6500, "ARS", V_SF, "sf_portal", RECIP)
+add(SF, "Licencia de Pesca Deportiva Federación", "residente de Santa Fe asociado a un club afiliado a una federación", "anual", 3250, "ARS", V_SF, "sf_portal", RECIP)
+add(SF, "Licencia de Turista Nacional", "turista nacional", "7 días", 13000, "ARS", V_SF_T, "sf_portal", "Arancel con permiso temporario de máximo 7 días de duración; el portal no dice si se puede renovar. En la calculadora cuenta como residente de otra provincia")
+add(SF, "Licencia de Turista Extranjero", "turista extranjero", "7 días", 43330, "ARS", V_SF_T, "sf_portal", "Arancel con permiso temporario de máximo 7 días de duración; el portal no dice si se puede renovar")
+add(SF, "Sin licencia", "menor de 18 años acompañado por un mayor con licencia vigente", "—", 0, "ARS", "", "sf_portal", "Puede pescar sin licencia propia si lo acompaña un mayor con licencia vigente (portal de trámites, 4/12/2026)", "sin licencia")
 
 for i, r in enumerate(rows, 1):
     r["id"] = i
@@ -120,7 +132,7 @@ EXTRA = {"Trolling": "trolling", "Zona preferencial ríos Grande": "zona-grande"
 def quien_clave(q):
     if q.startswith("extranjero no residente de país limítrofe") or q.startswith("extranjero de país limítrofe"):
         return "limitrofe"
-    if q.startswith("extranjero"):
+    if q.startswith("extranjero") or q == "turista extranjero":
         return "extranjero"
     if q in ("residente en el país", "residente de Corrientes, resto del país"):
         return "residente-pais"
@@ -130,8 +142,16 @@ def quien_clave(q):
         return "exento"
     if q == "residente de otra provincia":
         return "residente-otra"
-    if q == "residente de Entre Ríos":
+    if q in ("residente de Entre Ríos", "residente de Santa Fe"):
         return "residente-prov"
+    if q == "residente de Santa Fe asociado a un club":
+        return "club"
+    if q == "residente de Santa Fe asociado a un club afiliado a una federación":
+        return "federacion"
+    if q == "turista nacional":
+        return "residente-otra"
+    if q.startswith("menor de 18"):
+        return "menor18"
     if q == "menor de 14 años":
         return "menor14"
     if q.startswith("jubilado"):
@@ -178,7 +198,7 @@ DONDE = {
     "corrientes": [("Dirección de Recursos Naturales de Corrientes", "https://www.recnaturalesctes.gob.ar/")],
     "entre-rios": [("Gobierno de Entre Ríos: portal de trámites (trámite 708)", S["er"][1])],
     "buenos-aires": [("Ministerio de Desarrollo Agrario de Buenos Aires", S["ba"][1])],
-    "santa-fe": [("Gobierno de Santa Fe", S["sf"][1])],
+    "santa-fe": [("Gobierno de Santa Fe: portal de trámites", S["sf_portal"][1])],
 }
 DESTINO = os.path.join(AQUI, "..", "..", "plugins", "pescamapa-core", "data", "licencias.json")
 with open(DESTINO, "w", encoding="utf-8") as f:

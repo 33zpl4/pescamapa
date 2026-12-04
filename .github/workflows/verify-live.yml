@@ -180,6 +180,16 @@ jobs:
             grep -qE "name=[\"']robots[\"'][^>]*noindex" page.html && { echo "✖ $p tiene noindex"; fail=1; }
             grep -q 'PENDIENTE' page.html && { echo "✖ $p muestra una nota PENDIENTE"; fail=1; }
           done
+          # Reconquista (Santa Fe): licence fees of the Santa Fe portal (4/12/2026), Res. 207/2014 table with its year, no outfitters, no hidden notes.
+          for p in /litoral/santa-fe/pesca-en-reconquista/ /en/litoral/santa-fe/fishing-in-reconquista/; do
+            check "$p" 200 'TouristDestination'
+            grep -qE "name=[\"']robots[\"'][^>]*noindex" page.html && { echo "✖ $p tiene noindex"; fail=1; }
+            grep -q 'PENDIENTE' page.html && { echo "✖ $p muestra una nota PENDIENTE"; fail=1; }
+            grep -q 'FAQPage' page.html || { echo "✖ $p sin FAQPage"; fail=1; }
+            grep -q 'hreflang="x-default"' page.html || { echo "✖ $p sin hreflang"; fail=1; }
+            grep -q 'servicios.santafe.gov.ar/formulario_pesca' page.html || { echo "✖ $p sin el enlace al trámite de la licencia de Santa Fe"; fail=1; }
+            grep -q '207/2014' page.html || { echo "✖ $p sin la resolución de cupos y medidas"; fail=1; }
+          done
           # San Martín y Junín de los Andes (Neuquén): season opens 1 November; 2025-2026 reference fees from the regulation, no per-water rules.
           for p in /patagonia/neuquen/pesca-san-martin-junin-de-los-andes/ /en/patagonia/neuquen/fishing-san-martin-junin-de-los-andes/; do
             check "$p" 200 'TouristDestination'
