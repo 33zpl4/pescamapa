@@ -59,3 +59,15 @@ Se pueden listar como "listado con información pública", sin teléfonos, sin p
 
 - No se crea la guía hasta tener 1 y 2 leídos. Si el sandbox no abre las fuentes, se publica solo lo que coinciden dos fuentes y el resto va como "no lo podemos confirmar" (aprendizaje de San Martín y Junín).
 - Primera versión: es y en, foco en el Paraná; lagunas y esteros del departamento en una segunda vuelta.
+
+## 7. Lectura en vivo del 4/12/2026 (wp-script `leer-vivo`, run 47322933323) y cuarto informe
+
+**Qué se pudo leer y qué no.** Leídas: web de Humming Airways (Goya), Aviación News, Impacto Corrientes, Radio Kiss, directorio municipal de prestadores y de alojamientos de Reconquista, histórico del CIM-FICH. **No se pudo leer:** todo `santafe.gob.ar` y `santafe.gov.ar` (noticias, Boletín Oficial: *timeout* desde el servidor, igual que desde el sandbox), `reconquistahoy.com` (403 de Cloudflare) y `pescaenreconquista.com.ar` (**el dominio no resuelve**: el sitio propio de Cabañas Pirayú que citó un informe no existe, o está caído). Consecuencia: **cupos, tallas, aranceles, reciprocidad y veda siguen sin fuente oficial leída**. Hace falta que el dueño abra esas páginas desde su navegador (ver mensaje de la sesión).
+
+**Directorio municipal (leído):** el de prestadores lista ~18 guías (con teléfonos: no se publican); el de alojamientos lista Complejo Isleño El Cardenal (zona de islas «El Boquerón»), Cabaña Jurassic Fish, Cabañas Pirayú, Cabañas «La Amistad», Cabaña «El Quebracho», Reconquista River Lodge, Cabaña «Los Nonos» y otros. Sirve como "listado con información pública", sin contactos.
+
+**Histórico CIM-FICH (leído):** estación Reconquista, alerta 5,10 m, evacuación 5,30 m (confirmado). El valor del 3/12 no se extrajo: falta leer la tabla.
+
+**Cuarto informe (PDF del dueño, Gemini).** Coincide en dorado (Ley 12.722, devolución), 3 anzuelos y 2 artes, licencia online con ID Ciudadana y vencimiento, surubí 1/11–31/12 con **cupo de 2 por embarcación o vehículo**, valores de licencia (mismas cifras de Mirador Provincial: $13.000 / $6.500 / $3.250 / turista nacional $13.000 / extranjero $43.329; recopilación AICACYP: residente anual, turista semanal), estación INA `seriesId=24`, concurso del surubí, Humming Airways. **Aporta:** veda estacional del **pejerrey en el sur** de Santa Fe (septiembre 2026, no aplica a Reconquista); directorio Hooked con dorado, surubí pintado, atigrado, pacú y boga (el pacú está prohibido: Hooked no es fuente de normas). **Choca:** surubí "Resolución 168/05" (otros dicen 162/05 para pacú y manguruyú); distancias (Santa Fe 316 km, Rosario 490 km, Buenos Aires 854 km o 825 km por la ruta corta) contra 768–785 km de los otros informes: **no se publica ninguna distancia por ruta**.
+
+**Decisión sobre fuentes.** Mientras no se lea la norma, lo que se publica de Santa Fe es solo lo que coinciden los cuatro informes **y** tiene fuente oficial citada por todos (dorado devolución, veda del surubí, pacú y manguruyú prohibidos, licencia obligatoria y digital, 3 anzuelos). Cupos por especie, tallas y aranceles: "no lo podemos confirmar; preguntale a tu guía o al Ministerio".
