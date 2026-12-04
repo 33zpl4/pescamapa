@@ -1,3 +1,9 @@
-https://pescamapa.com/notas/licencia-de-pesca-argentina-2026-27-precios/ | Santa Fe ; 43.330 ; no leímos
-https://pescamapa.com/en/notes/fishing-licence-argentina-2026-27-prices/ | Santa Fe
-https://pescamapa.com/notas/
+https://patagoniatroutoutfitters.com/ || contexto: Esquel ; guided ; day ; Futaleufú ; Corcovado ; Los Alerces ; license ; lodge
+https://www.patagoniatroutoutfitters.com/ || contexto: Esquel ; day ; Corcovado ; Los Alerces
+https://www.esqueloutfitters.com/ || contexto: Esquel ; day ; guided ; Los Alerces ; Futaleufú
+https://esqueloutfitters.com/ || contexto: Esquel ; day ; guided ; Los Alerces
+https://www.riosgrandes.com.ar/ || contexto: Esquel ; pesca ; día ; Futaleufú ; Corcovado
+https://www.baqueanos.com.ar/ || contexto: Esquel ; pesca ; día ; mosca
+https://www.ahoesquel.com.ar/ || contexto: Esquel ; pesca ; día ; mosca
+https://www.pescandoenelparaiso.com.ar/ || contexto: Esquel ; pesca ; día ; mosca
+https://www.patagonia-argentina.com/en/?p=6737 || contexto: Esquel ; fly ; guide
