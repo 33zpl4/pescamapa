@@ -34,6 +34,12 @@ $goya_faq = [
 	'en' => 'If you are a resident of one of those provinces and your licence is valid, the regional mutual-recognition agreement lets you fish in Corrientes under its rules. Otherwise, buy the Corrientes licence online from the Recursos Naturales portal. Check its scope before you travel.',
 ];
 // Esquina: frase de la pregunta frecuente (puede variar en wp-admin; si no se encuentra, avisa).
+// Respaldo si la respuesta de Goya cambió después de la primera publicación: se reemplaza solo la primera oración.
+$goya_faq_corta = [
+	'es' => 'Si sos residente de una de esas provincias y tu licencia está vigente, el acuerdo regional de reconocimiento recíproco te permite pescar en Corrientes respetando sus normas.',
+	'pt' => 'Se você é residente de uma dessas províncias e a licença está vigente, o acordo regional de reconhecimento recíproco permite pescar em Corrientes respeitando as regras locais.',
+	'en' => 'If you are a resident of one of those provinces and your licence is valid, the regional mutual-recognition agreement lets you fish in Corrientes under its rules.',
+];
 $esq_faq = [
 	'es' => 'Si sos de Santa Fe, Entre Ríos o Chaco, mirá el acuerdo regional de reconocimiento recíproco',
 	'en' => 'If you are from Santa Fe, Entre Ríos or Chaco, see the regional reciprocal recognition agreement',
@@ -83,6 +89,9 @@ foreach ( [ 'es', 'pt', 'en' ] as $i ) {
 		foreach ( $faqs as &$f ) {
 			if ( isset( $f['respuesta'] ) && str_contains( (string) $f['respuesta'], $goya_faq[ $i ] ) ) {
 				$f['respuesta'] = str_replace( $goya_faq[ $i ], $alcance[ $i ], (string) $f['respuesta'] );
+				$hubo           = true;
+			} elseif ( isset( $f['respuesta'] ) && str_contains( (string) $f['respuesta'], $goya_faq_corta[ $i ] ) ) {
+				$f['respuesta'] = str_replace( $goya_faq_corta[ $i ], $alcance[ $i ], (string) $f['respuesta'] );
 				$hubo           = true;
 			} elseif ( isset( $f['respuesta'] ) && str_contains( (string) $f['respuesta'], $alcance[ $i ] ) ) {
 				WP_CLI::log( "· goya ($i): la pregunta frecuente ya estaba corregida" );
