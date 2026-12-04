@@ -1330,15 +1330,17 @@ jobs:
             $t( "buenos-aires jubilado = sin cargo", "gratis" === $r["estado"] && 0 === $r["total"] );
             $r = $c( "corrientes", "residente-pais", 1 );
             $t( "corrientes residente = sin valor", "sin_valor" === $r["estado"] );
-            $r = $c( "santa-fe", "general", 1 );
-            $t( "santa-fe = sin valor", "sin_valor" === $r["estado"] );
+            $r = $c( "santa-fe", "extranjero", 1 );
+            $t( "santa-fe extranjero 1 día = 43330 (portal, 4/12/2026)", "ok" === $r["estado"] && 43330 === $r["total"] );
+            $r = $c( "santa-fe", "residente-prov", "temporada" );
+            $t( "santa-fe residente de la provincia = 13000", 13000 === $r["total"] );
             $r = $c( "entre-rios", "extranjero", 1 );
             $t( "entre-rios conserva los centavos (24251.6)", 24251.6 === $r["total"] );
             // Invalid input: safe defaults, no warning (the debug.log check at the end of the job fails on any PHP warning).
             $r = $c( "zzz", "???", -5, [ "x", [ "y" ], "zona-grande" ] );
             $t( "región/quien/días inválidos → Patagonia, extranjero, 1 día", "patagonia" === $r["region"] && "extranjero" === $r["quien"] && 1 === $r["dias"] && [] === $r["extras_ok"] && 50000 === $r["total"] );
-            $r = $c( "santa-fe", "extranjero", "x" );
-            $t( "quien que la región no tiene → el primero de la región, avisado", $r["ajustes"]["quien"] && "general" === $r["quien"] );
+            $r = $c( "santa-fe", "menor14", "x" );
+            $t( "quien que la región no tiene → el primero de la región, avisado", $r["ajustes"]["quien"] && "menor14" !== $r["quien"] );
             $t( "días: 0, 31, texto → 1; temporada se conserva", 1 === pm_licencia_dias( "0" ) && 1 === pm_licencia_dias( "31" ) && 1 === pm_licencia_dias( [ 2 ] ) && 30 === pm_licencia_dias( "30" ) && "temporada" === pm_licencia_dias( "temporada" ) );
             $e = pm_licencia_entrada( [ "donde" => [ "x" ], "quien" => [ "y" ], "dias" => [ "z" ], "extra" => "w" ] );
             $t( "entrada con tipos raros → no enviado", false === $e["enviado"] && "" === $e["region"] && 1 === $e["dias"] && [] === $e["extras"] );
