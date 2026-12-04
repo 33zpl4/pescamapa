@@ -22,3 +22,22 @@ No hubo información de **precios con fecha**, **equipo en alquiler**, **idiomas
 ## Siguiente paso
 
 Ronda 2 con el criterio de existencia: reseñas, seguidores, fecha del último posteo y WhatsApp de cada candidato de la tabla (excepto descartados). Sin teléfonos ni nombres de personas en el repo.
+
+## Ronda 2 (4/12/2026): existencia y actividad (reseñas, redes, WhatsApp)
+
+Informe de un agente de búsqueda (pegado por el dueño). Puntajes de Google Maps tal como aparecían en la ficha ese día; no prueban que el lugar reciba huéspedes hoy. Sin teléfonos en el repo (WhatsApp: "sí/no visible").
+
+| Alojamiento | Google Maps | Redes | WhatsApp visible | Pesca real visible | Lectura |
+|---|---|---|---|---|---|
+| **Posada del Sauce** | 4,8 / **232** reseñas | Instagram **5.904** seguidores, última publicación **18/10/2026** | Sí | Pesca de costa (web), destacado "Excursiones"; sin pescadores visibles en reseñas | **Real y activo.** Alojamiento con pesca de costa y excursiones; guías externos |
+| **Cabañas El Minguito** | 4,7 / **47** (reseña de hace 7 meses) | Facebook enlazado (sin ver publicaciones); web con copyright 2026 | Sí (reserva por WhatsApp) | Rampas y orientación al dorado; la galería propia es "ilustrativa" | **Real y activo probable.** Falta confirmar guía y lancha |
+| **Cabañas Irü Hetá** | 4,5 / **104** | sin confirmar | sin confirmar | Directorio dice lancha con guía | **Real** (volumen de reseñas); actividad actual sin fecha |
+| **Cabañas Yvy Porá** | 4,9 / 10 (reseña de hace 3 meses) | sin confirmar | sin confirmar | Un comentario habla de un muelle para pescar | Real y reciente; pesca guiada sin confirmar |
+| **Cabañas El Surubí** | 4,0 / 19 | sin confirmar | Sí | Ficha afirma lanchas equipadas y guías | Real; puntaje más bajo; actividad sin fecha |
+| **Jetu'u (Esteros del Isoró)** | 4,9 / 9 (reseña de hace 9 meses) | sin confirmar | teléfono, no identificado como WhatsApp | Reseñas hablan de pesca; 34 fotos | Real; poca reseña; zona de influencia |
+| **Campamento La Amistad** | 4,8 / 60, **"temporalmente cerrado"** en Maps | Instagram de 4.376 seguidores **sin publicar desde 9/7/2021** (y el vínculo con el campamento de Goya no está claro) | Sí (publicado en una nota de 2025) | Reseñas hablan de pesca, lancha y guías | **Sin evidencia de actividad hoy.** Ver nota |
+| Pirá Porá, Red Beans Fishing, Club Doña Goya | sin ficha inequívoca (Red Beans: ficha combinada con otro nombre; Tripadvisor 0) | sin confirmar | sin confirmar | — | **No se listan**: sin evidencia |
+
+**Nota sobre Campamento La Amistad.** Está hoy en vivo como "figura en el listado" (`listado-corrientes-fichas-2026-11-19.php`, página oficial de Turismo de Corrientes). Con el criterio del 4/12 (existencia por reseñas y redes) la evidencia es floja: Maps lo marca temporalmente cerrado y el Instagram no publica desde 2021. **Decisión pendiente del dueño:** confirmar por WhatsApp si sigue operando; si no hay respuesta, bajar la ficha.
+
+**Qué no se puede saber desde internet (se pregunta a cada uno por WhatsApp):** si reciben esta temporada, qué incluye (guía, lancha, equipo), precio con fecha, idiomas, atención a extranjeros. Es el problema que Pescamapa resuelve; ver `docs/prestadores.md`.
