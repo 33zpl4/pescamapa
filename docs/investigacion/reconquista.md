@@ -71,3 +71,42 @@ Se pueden listar como "listado con información pública", sin teléfonos, sin p
 **Cuarto informe (PDF del dueño, Gemini).** Coincide en dorado (Ley 12.722, devolución), 3 anzuelos y 2 artes, licencia online con ID Ciudadana y vencimiento, surubí 1/11–31/12 con **cupo de 2 por embarcación o vehículo**, valores de licencia (mismas cifras de Mirador Provincial: $13.000 / $6.500 / $3.250 / turista nacional $13.000 / extranjero $43.329; recopilación AICACYP: residente anual, turista semanal), estación INA `seriesId=24`, concurso del surubí, Humming Airways. **Aporta:** veda estacional del **pejerrey en el sur** de Santa Fe (septiembre 2026, no aplica a Reconquista); directorio Hooked con dorado, surubí pintado, atigrado, pacú y boga (el pacú está prohibido: Hooked no es fuente de normas). **Choca:** surubí "Resolución 168/05" (otros dicen 162/05 para pacú y manguruyú); distancias (Santa Fe 316 km, Rosario 490 km, Buenos Aires 854 km o 825 km por la ruta corta) contra 768–785 km de los otros informes: **no se publica ninguna distancia por ruta**.
 
 **Decisión sobre fuentes.** Mientras no se lea la norma, lo que se publica de Santa Fe es solo lo que coinciden los cuatro informes **y** tiene fuente oficial citada por todos (dorado devolución, veda del surubí, pacú y manguruyú prohibidos, licencia obligatoria y digital, 3 anzuelos). Cupos por especie, tallas y aranceles: "no lo podemos confirmar; preguntale a tu guía o al Ministerio".
+
+## 8. Lectura oficial (PDFs que el dueño abrió desde su navegador, 4/12/2026) — esto reemplaza los choques de §2
+
+**Resolución 207 de la Secretaría de Medio Ambiente de Santa Fe (10/7/2014, publicada en el Boletín Oficial el 22/7/2014).** Art. 1: **deroga la Resolución 0201/2006**. Es decir, **el informe 3 usaba una norma derogada** (boga 2, armado 3, patí 1, surubí atigrado 78 cm) y el informe 1 tenía la tabla correcta. Texto leído:
+
+| Especie | Mínima (cm) | Máx. | Cupo por pescador con licencia |
+|---|---:|---:|---|
+| Armado gallego o común | 40 | — | 5 |
+| Armado chancho | 45 | — | 1 |
+| Boga | 42 | — | 3 |
+| Patí | 45 | — | 3 |
+| Surubí pintado y atigrado (en conjunto) | 85 | 120 | 1 |
+| Tararira | 35 | — | 5 |
+| Amarillo | 30 | — | 5 |
+| Mandubé cabezón / fino / cucharón | 35 / 35 / 40 | — | 3 / 3 / 3 |
+| Mandubé o tres puntos | 40 | — | 1 |
+| Moncholo | 35 | — | 5 |
+| Salmón o pirá-pitá | 45 | — | 1 |
+| Tape o bagre sapo | 45 | — | 1 |
+| Corvina de río | 30 | — | 3 |
+| Sanpedro | 30 | — | 2 |
+| Pejerrey | 20 | — | 5 (30 en el Dpto. General López) |
+| Dorado | 65–80 en la tabla, pero **cupo 0, devolución obligatoria** (Ley 12.722) | | 0 |
+| Pacú y manguruyú | prohibidos (Res. 162/05) | | 0 |
+
+Además: **10 ejemplares en total** para especies variadas respetando cada cupo; **dos surubíes en total** por medio de movilidad (vehículo o embarcación) con dos o más pescadores; el pez retenido se transporta **entero**; la medida es **longitud total** (hocico a punta de cola); la licencia no ampara el **sábalo**; copo/bonete/camilla para cobrar la pieza (no gancho, bicho ni boga-grip); prohibido pescar a 500 m de un dique, represa o azud; concursos con **devolución obligatoria** y reglas de manipulación (art. 12–16). Texto: BO de Santa Fe del 22/7/2014. **Pendiente de confirmar:** que siga vigente en 2026 (un informe de 2026 la cita como base; no vimos una norma posterior). Tallas máximas y cupos de la tabla se publican **con el año de la resolución**.
+
+**Nota oficial 284983 del Gobierno de Santa Fe ("Territorio 5.0", renovación 100 % digital).** Texto leído: la licencia **vence el 31 de diciembre de cada año** sin importar la fecha del alta; habilita la pesca recreativa en Santa Fe y "cuenta, desde diciembre de 2025, con **reciprocidad con las provincias del Litoral**: permite practicar pesca deportiva en Entre Ríos, Chaco y Corrientes (**en esta última, únicamente en aguas compartidas**)"; trámite por `servicios.santafe.gov.ar/formulario_pesca`; el carnet digital llega por correo. Pesca comercial: Resolución 332/2025 (900 t entre enero y marzo de 2026; **suspensión de la pesca comercial de sábalo del 20/12 al 20/1**); permanentes: dorado (solo deportiva con devolución), pacú y manguruyú. **Efecto sobre otras guías:** una licencia de Santa Fe sirve en Corrientes **solo en aguas compartidas**; Goya y Esquina (costa correntina) **no** quedan cubiertas por la reciprocidad salvo en esas aguas. Hay que revisar qué dicen hoy nuestras guías de Goya, Esquina y La Paz.
+
+**Portal de trámites de Santa Fe (texto pegado por el dueño):** Licencia **Particular** (residentes) **$ 13.000**; **Club** $ 6.500; **Federación** $ 3.250; **Turista Nacional $ 13.000** y **Turista Extranjero $ 43.330**, ambas "arancel con permiso temporario de **máximo 7 días**". Pago por transferencia bancaria al Ministerio de Ambiente y Cambio Climático. **Menores de 18** pueden pescar sin licencia acompañados por un mayor con licencia vigente. (La prensa decía $ 43.329; vale la cifra oficial, $ 43.330.) No se publican datos bancarios. Los valores se fechan (4/12/2026) porque se actualizan por módulo tributario.
+
+**Distancias (decisión del dueño):** las discrepancias son menores, se pone lo que diga Google Maps. El sandbox no llega a Google; el dueño pasa los números de Buenos Aires, Rosario y Santa Fe a Reconquista. Mientras tanto no se publica ninguna.
+
+## 9. Qué queda por confirmar para Reconquista
+
+1. Vigencia de la Res. 207/2014 en 2026 (norma posterior).
+2. Veda del surubí 1/11–31/12: confirmada por las notas oficiales que citan los cuatro informes, **pero la resolución exacta no se leyó** (los informes dicen 168/05 o no la citan); se publica como "veda anual del 1/11 al 31/12 según el Ministerio".
+3. Guías y alojamientos: solo el directorio municipal (sin teléfonos).
+4. Cómo llegar: distancias (Google), vuelo (Humming Airways, ver `humming-airways-litoral-2026-12-04.md`).
