@@ -1,5 +1,16 @@
-https://pescamapa.com/altura-del-rio/la-plata/ | Altura del Río de la Plata hoy en La Plata ; Punto de referencia del Río de la Plata
-https://pescamapa.com/altura-del-rio/buenos-aires/ | Altura del Río de la Plata hoy en Buenos Aires
-https://pescamapa.com/altura-del-rio/olivos/ | Altura del Río de la Plata hoy en Olivos ; Punto de referencia del Río de la Plata
-https://pescamapa.com/altura-del-rio/tigre/ | Altura del río en Tigre hoy
-https://pescamapa.com/en/river-levels/la-plata/ | Río de la Plata level today in La Plata
+# Humming Airways (Goya y Reconquista): preventa, tarifa, frecuencia, equipaje
+https://www.hummingairways.com/vuelos-a/goya/ || contexto: preventa ; US$ ; equipaje ; kg ; lunes ; viernes ; Metroliner
+https://www.aviacionnews.com/2026/10/humming-airways-busca-unir-mercedes-y-goya/ || contexto: preventa ; tarifa ; frecuencia ; Fairchild ; asientos ; inicio
+https://www.impactocorrientes.com/notix/noticia/246595/vuelos_a_buenos_aires_humming_airways_puso_a_la_venta_pasajes_desde_mercedes_y_goya_con_tarifas_promocionales.htm || contexto: preventa ; US$ ; equipaje ; escala ; Mercedes
+https://radiokissnoticias.com.ar/web/2026/10/02/humming-airways-proyecta-conectar-mercedes-y-goya-con-aeroparque/ || contexto: frecuencia ; lunes ; viernes ; horas ; inicio
+https://www.reconquistahoy.com/93096-humming-airways-anuncio-que-iniciara-los-vuelos-entre-reconquista-y-buenos-aires-puso-dias-horarios-tarifa-y-habilito-registro-para-preventas || contexto: lunes ; martes ; miércoles ; tarifa ; demanda ; enero
+# Reconquista: reglamento, licencia, reciprocidad, veda
+https://www.santafe.gob.ar/noticias/noticia/284983/ || contexto: reciprocidad ; Corrientes ; Entre Ríos ; vence ; arancel
+https://www.santafe.gob.ar/noticias/noticia/284439/ || contexto: dorado ; devolución ; pacú ; manguruyú
+https://www.santafe.gob.ar/noticias/noticia/287736/ || contexto: veda ; 1 de noviembre ; surubí
+https://www.santafe.gov.ar/boletinoficial/recursos/boletines/22-07-2014avisos.html || contexto: boga ; armado ; patí ; surubí ; ejemplares
+# Reconquista: prestadores y río
+https://reconquista.gob.ar/turismo/prestadores/ || contexto: pesca ; guía
+https://reconquista.gob.ar/turismo/alojamientos/ || contexto: Pirayú ; River Lodge ; Cardenal ; Jurassic
+http://www.pescaenreconquista.com.ar/ || contexto: pesca ; cabañas ; dorado
+https://cim.fich.unl.edu.ar/rios/29/historico || contexto: Reconquista ; alerta ; evacuación
