@@ -1,5 +1,4 @@
-https://pescamapa.com/litoral/corrientes/pesca-en-goya/ || contexto: recíproco ; Santa Fe ; aguas compartidas
-https://pescamapa.com/litoral/corrientes/pesca-en-esquina/ || contexto: recíproco ; Santa Fe ; aguas compartidas
-https://pescamapa.com/litoral/entre-rios/pesca-en-la-paz/ || contexto: recíproco ; Santa Fe ; aguas compartidas
-https://pescamapa.com/en/litoral/corrientes/fishing-in-goya/ || contexto: reciprocal ; Santa Fe ; shared waters
-https://pescamapa.com/en/litoral/corrientes/fishing-in-esquina/ || contexto: reciprocal ; Santa Fe ; shared waters
+https://pescamapa.com/litoral/corrientes/pesca-en-goya/ | únicamente en aguas compartidas ; Si tenés licencia vigente como residente
+https://pescamapa.com/litoral/corrientes/pesca-en-esquina/ | únicamente en aguas compartidas ; mirá el acuerdo regional
+https://pescamapa.com/en/litoral/corrientes/fishing-in-goya/ | only in waters shared ; Residents of Santa Fe, Entre Ríos or Chaco with a valid licence
+https://pescamapa.com/en/litoral/corrientes/fishing-in-esquina/ | only in waters shared ; see the regional reciprocal recognition agreement
