@@ -37,6 +37,7 @@ $goya_faq = [
 $esq_faq = [
 	'es' => 'Si sos de Santa Fe, Entre Ríos o Chaco, mirá el acuerdo regional de reconocimiento recíproco',
 	'en' => 'If you are from Santa Fe, Entre Ríos or Chaco, see the regional reciprocal recognition agreement',
+	'pt' => 'Se você é de Santa Fe, Entre Ríos ou Chaco, veja o acordo regional de reconhecimento recíproco',
 ];
 
 function pm_ls_modo( bool $aplicar ): string {
@@ -80,10 +81,10 @@ foreach ( [ 'es', 'pt', 'en' ] as $i ) {
 		$faqs = pm_filas( 'faqs', $id );
 		$hubo = false;
 		foreach ( $faqs as &$f ) {
-			if ( isset( $f['respuesta'] ) && trim( (string) $f['respuesta'] ) === $goya_faq[ $i ] ) {
-				$f['respuesta'] = $alcance[ $i ];
+			if ( isset( $f['respuesta'] ) && str_contains( (string) $f['respuesta'], $goya_faq[ $i ] ) ) {
+				$f['respuesta'] = str_replace( $goya_faq[ $i ], $alcance[ $i ], (string) $f['respuesta'] );
 				$hubo           = true;
-			} elseif ( isset( $f['respuesta'] ) && trim( (string) $f['respuesta'] ) === $alcance[ $i ] ) {
+			} elseif ( isset( $f['respuesta'] ) && str_contains( (string) $f['respuesta'], $alcance[ $i ] ) ) {
 				WP_CLI::log( "· goya ($i): la pregunta frecuente ya estaba corregida" );
 				$hubo = true;
 			}
@@ -103,7 +104,7 @@ foreach ( [ 'es', 'pt', 'en' ] as $i ) {
 		}
 	}
 
-	// ---------------- Esquina (es y en; pt: solo se informa) ----------------
+	// ---------------- Esquina (es, pt y en) ----------------
 	$p = pm_buscar( 'pm_destino', 'esquina', $i );
 	if ( ! $p ) {
 		WP_CLI::warning( "esquina ($i) no existe" );
@@ -118,9 +119,12 @@ foreach ( [ 'es', 'pt', 'en' ] as $i ) {
 		$r = (string) ( $f['respuesta'] ?? '' );
 		if ( '' !== $vieja && str_contains( $r, $vieja ) ) {
 			$cola = ( 'es' === $i ) ? ' y confirmá su alcance' : '';
-			$f['respuesta'] = str_replace( $vieja . $cola, $alcance[ $i ], $r );
+			$f['respuesta'] = str_replace( $vieja . $cola . '.', $alcance[ $i ], $r );
 			if ( $f['respuesta'] === $r ) {
-				$f['respuesta'] = str_replace( $vieja, $alcance[ $i ], $r );
+				$f['respuesta'] = str_replace( $vieja . '.', $alcance[ $i ], $r );
+			}
+			if ( $f['respuesta'] === $r ) {
+				$f['respuesta'] = str_replace( $vieja, rtrim( $alcance[ $i ], '.' ), $r );
 			}
 			$hubo = true;
 		} elseif ( str_contains( $r, mb_substr( $alcance[ $i ], 0, 60 ) ) ) {
@@ -138,7 +142,7 @@ foreach ( [ 'es', 'pt', 'en' ] as $i ) {
 			pm_ls_marcar( $id, $i );
 		}
 	} elseif ( 'ya' !== $hubo ) {
-		$aviso = 'pt' === $i ? 'sin frase conocida para portugués: se revisa a mano' : 'no encontré la frase de reciprocidad (¿editada?)';
+		$aviso = 'no encontré la frase de reciprocidad (¿editada?)';
 		WP_CLI::warning( "esquina ($i): $aviso; no lo toco" );
 		foreach ( $faqs as $f ) {
 			if ( isset( $f['respuesta'] ) && false !== mb_stripos( (string) $f['respuesta'], 'Santa Fe' ) ) {
