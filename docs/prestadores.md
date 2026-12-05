@@ -150,6 +150,7 @@ Afecta la marca y está completamente bajo nuestro control; vale para todo mensa
 3. **El presupuesto no se corrige como regaño.** El rango del formulario es una opción fija que el pescador elige (no es un precio informado por nosotros) y su ayuda dice que cuenta alojamiento, comidas y guía, sin vuelos. No se le pregunta lo que el formulario ya define ni se le dice «suele costar más». Se le dice qué hacemos para cuidarlo («buscamos opciones para compartir guía») y se pregunta solo lo que no sabemos (si ya tiene alojamiento y vuelos).
 4. **Con un prestador que dice que no tiene lugar:** se agradece, se deja la puerta abierta y se pide un colega de confianza. No se pide comisión ni listarlo en esa respuesta; eso viene después, si la conversación sigue.
 5. **No se comparte lo que un prestador dijo en confianza** con el pescador (por ejemplo, que otro grupo le consultó lo mismo).
+6. **Traspaso: se pregunta poco.** Al operador solo lo que afecta el acuerdo (comisión por escrito, quizá la seña) y lo que el cliente necesita para decidir (precio, fecha, qué incluye). Seña, cancelación y licencia los habla el cliente con el guía. No se le pregunta lo que ya sabemos de la fuente oficial (por ejemplo, qué ríos están abiertos).
 
 Registro de los primeros casos (tres pedidos, guías consultados, comisiones): `docs/ushuaia-y-rio-grande-pedidos-2026-12-01.md`.
 
@@ -332,3 +333,11 @@ Revisada con capturas de `/guias-de-pesca/rio-gallegos/` (vista `guias.php`):
 - **Orden de las filas** (máx. 6, solo la tabla; la lista «Quién sale en…» conserva su orden): 1) fichas con acuerdo (`acuerdo` + consentimiento) primero, como en las tarjetas; 2) precio con fecha; 3) más columnas llenas entre formato, qué incluye y temporada; 4) el orden actual de las tarjetas. Ordena `usort` con clave compuesta en `vistas/guias.php`, estable por índice.
 - **Sin repetir equipo:** si la ficha marca `equipo: equipos` («Equipos de pesca prestados») y `incluye: equipos` («Equipos de pesca»), se muestra solo el prestado, en la tabla y en la línea «Incluye» de la tarjeta.
 - **Bloque «Qué le preguntamos…»** (`parciales/preguntas.php`): el punto 3 es genérico para todos los destinos («guía, embarcación, equipo, licencia, comidas, traslados y, si hace falta, alojamiento»), no lenguaje de lancha del Litoral.
+
+## Prueba de que el prestador existe y está activo: reseñas y redes, no "listado oficial" (dueño, 4/12/2026)
+
+- **Lo que nos importa es si es real.** La evidencia que cuenta: **reseñas** (Google Maps, TripAdvisor, Facebook: cantidad y puntaje), **seguidores y publicaciones recientes** en Instagram o Facebook, **fotos propias y fechadas**, WhatsApp que responde. Que figure en el directorio del municipio o de la provincia **no es prueba de nada** y **no se usa como señal de confianza en la web**: nadie busca por ahí.
+- **No escribir "figura en el listado oficial" en copy público.** Es contraproducente (suena a base desactualizada, justo lo que queremos resolver). El listado oficial sirve a lo sumo como **pista interna** para encontrar nombres; cada nombre se confirma por reseñas y redes antes de listarlo.
+- **El problema que resolvemos:** bases de datos desactualizadas, lodges sin web, lodges con solo Instagram, poca presencia en internet, sin precios, y hay que escribir a cada uno. Por eso **no se exige web propia**: un perfil de Instagram activo con reseñas alcanza para "listado con información pública".
+- **Para la investigación:** pedir a Gemini o ChatGPT, por cada candidato, cantidad y puntaje de reseñas en Google Maps, seguidores y fecha de la última publicación en Instagram o Facebook, y si hay WhatsApp visible. "No confirmado" si no lo vio. Un candidato sin reseñas ni publicaciones de los últimos 12 meses queda como "sin evidencia de actividad" y no se lista.
+- Primera aplicación: `docs/investigacion/goya-alojamientos-2026-12-04.md`.

@@ -1,0 +1,7 @@
+{
+  "_nota": "Sitios cuyo sitemap seguimos cada semana (solo URLs y fechas públicas del sitemap; no se copia contenido). Si falta `sitemap`, se buscan los de robots.txt y las rutas comunes.",
+  "sitios": [
+    { "id": "hooked", "nombre": "Hooked", "dominio": "hooked.com.ar", "sitemap": "https://hooked.com.ar/sitemap.xml" },
+    { "id": "pescaenargentina", "nombre": "Pesca en Argentina", "dominio": "pescaenargentina.com.ar" }
+  ]
+}

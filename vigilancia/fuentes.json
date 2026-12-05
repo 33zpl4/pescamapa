@@ -421,5 +421,77 @@
 		"vigilar": "texto",
 		"afecta": "Guía de Esquel y Trevelin: reglas del Futaleufú, Rosario, Fontana, Carrileufú, Cholila, Percey, Corcovado, Engaño, Puelo",
 		"accion": "Si cambia una fecha, un límite o un modo de pesca, actualizar la guía y sus FAQ. El texto capturado se corta a los 12.000 caracteres: leer el HTML completo."
+	},
+	{
+		"id": "santafe-ambiente",
+		"nombre": "Ministerio de Ambiente y Cambio Climático de Santa Fe",
+		"url": "https://www.santafe.gob.ar/ms/ambiente/",
+		"vigilar": "estado",
+		"afecta": "Reconquista: reglamento, vedas y licencia",
+		"accion": "Solo avisa si cae. Desde el servidor y el sandbox santafe.gob.ar dio timeout el 4/12/2026: no es señal de que el enlace de la guía esté roto. Las normas nuevas (vigencia de la Res. 207/2014, resolución de la veda del surubí) se buscan con Gemini/ChatGPT o las lee el dueño en el navegador."
+	},
+	{
+		"id": "santafe-licencia-tramite",
+		"nombre": "Gobierno de Santa Fe: trámite de licencia de pesca",
+		"url": "https://servicios.santafe.gov.ar/formulario_pesca",
+		"vigilar": "estado",
+		"afecta": "Reconquista: enlace del trámite y valores de la licencia",
+		"accion": "Solo avisa si cae. Los valores (4/12/2026) se releen a mano en el portal de trámites cuando cambie el año o el módulo tributario."
+	},
+	{
+		"id": "santafe-nota-284983",
+		"nombre": "Gobierno de Santa Fe: nota 284983 (licencia digital, vencimiento y reciprocidad)",
+		"url": "https://www.santafe.gob.ar/noticias/noticia/284983/",
+		"vigilar": "estado",
+		"afecta": "Reconquista: reciprocidad con Entre Ríos, Chaco y Corrientes; vencimiento 31/12",
+		"accion": "Solo avisa si cae (la nota es de fecha fija). La reciprocidad también afecta a las guías de Goya, Esquina y La Paz."
+	},
+	{
+		"id": "reconquista-gente-del-agua",
+		"nombre": "Municipalidad de Reconquista: Gente del agua (Sitio Ramsar Jaaukanigás)",
+		"url": "https://reconquista.gob.ar/turismo/gente-del-agua/",
+		"vigilar": "texto",
+		"afecta": "Reconquista: dato del Sitio Ramsar (declarado 10/10/2001, ~492.000 ha)",
+		"accion": "Si cambia, revisar el primer párrafo de la guía."
+	},
+	{
+		"id": "reconquista-concurso-39",
+		"nombre": "Municipalidad de Reconquista: cronograma del 39.º Concurso del Surubí",
+		"url": "https://reconquista.gob.ar/se-presento-el-cronograma-del-39-concurso-argentino-de-pesca-del-surubi/",
+		"vigilar": "estado",
+		"afecta": "Reconquista: concurso (39.ª edición 8-12/10/2026)",
+		"accion": "Solo avisa si cae (nota de fecha fija)."
+	},
+	{
+		"id": "surubi-com-ar",
+		"nombre": "Concurso Argentino de Pesca del Surubí con Devolución (sitio del concurso)",
+		"url": "https://surubi.com.ar/",
+		"vigilar": "texto",
+		"afecta": "Reconquista: fecha de la 40.ª edición (8-11/10/2027)",
+		"accion": "Si cambia la fecha o el nombre, actualizar guía, temporada y FAQ del concurso."
+	},
+	{
+		"id": "cimfich-reconquista",
+		"nombre": "CIM-FICH (UNL): histórico de la estación Reconquista",
+		"url": "https://cim.fich.unl.edu.ar/rios/29/historico",
+		"vigilar": "estado",
+		"afecta": "Reconquista: enlace de la altura del río (alerta 5,10 m, evacuación 5,30 m)",
+		"accion": "Si cambian los niveles de alerta o evacuación, actualizar la guía. Leído el 4/12/2026."
+	},
+	{
+		"id": "reconquista-inicio",
+		"nombre": "Municipalidad de Reconquista (inicio): notas de turismo y vuelos",
+		"url": "https://reconquista.gob.ar/",
+		"vigilar": "estado",
+		"afecta": "Reconquista: propuesta de vuelos de Humming Airways, concursos y encuentros",
+		"accion": "Solo avisa si cae. Los vuelos se releen a mano: la guía dice que no hay fecha de inicio."
+	},
+	{
+		"id": "argentina-santafe-llegar",
+		"nombre": "Argentina.gob.ar: cómo llegar a Santa Fe (aeropuerto de Reconquista)",
+		"url": "https://www.argentina.gob.ar/santafe/llegar",
+		"vigilar": "estado",
+		"afecta": "Reconquista: aeropuerto Teniente Daniel Jukic, RN 11 km 781",
+		"accion": "Solo avisa si cae."
 	}
 ]
