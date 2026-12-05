@@ -1,0 +1,49 @@
+name: Competitors' sitemaps
+
+# Every Monday (and on demand): compares the sitemaps of the sites in vigilancia/competencia.json with last
+# week's copy and writes the result to the run summary. Opens a GitHub issue only when something changed.
+# Only public URLs and sitemap dates are kept; no model is called. State: file competencia.json on the scratch
+# branch `vigilancia-estado` (never merged, never deployed). The first run is a baseline.
+
+on:
+  schedule:
+    - cron: "7 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: competencia
+  cancel-in-progress: false
+
+jobs:
+  sitemaps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Previous state
+        run: |
+          git clone -q --depth 1 --branch vigilancia-estado "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" estado 2>/dev/null || {
+            mkdir estado && git -C estado init -q -b vigilancia-estado
+            git -C estado remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          }
+      - name: Diff sitemaps
+        run: node scripts/vigilar-sitemaps.mjs vigilancia/competencia.json estado/competencia.json competencia.md
+      - name: Save state
+        run: |
+          cd estado
+          git config user.name "pescamapa-bot" && git config user.email "bot@pescamapa.com"
+          git add competencia.json && git commit -q -m "Competencia: sitemaps $(date +%F)" || true
+          git pull -q --rebase origin vigilancia-estado 2>/dev/null || true
+          git push -q origin HEAD:vigilancia-estado
+      - name: Summary and issue
+        run: |
+          cat competencia.md >> "$GITHUB_STEP_SUMMARY"
+          if grep -q "NOVEDADES: sí" competencia.md; then
+            gh issue create --title "Competencia: novedades en sitemaps — $(date +%d/%m/%Y)" --body-file competencia.md
+          fi
